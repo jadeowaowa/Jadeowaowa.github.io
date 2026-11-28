@@ -31,7 +31,7 @@
   let height = 0;
   let dpr = 1;
   let lastFrame = 0;
-  const FRAME_MS = 42; // ~24 fps
+  const FRAME_MS = 42;
 
   function randomGlyph() {
     const r = Math.random();
@@ -95,7 +95,7 @@
     drawFrame(false);
   }
 
-  function drawChar(glyph, x, y, fontSize) {
+  function drawChar(glyph, x, y) {
     if (glyph.mirror) {
       ctx.save();
       ctx.translate(x, y);
@@ -126,7 +126,6 @@
           s.chars.pop();
           s.chars.unshift(randomGlyph());
         }
-        // Subtle in-place character mutation like the film
         if (Math.random() < 0.25) {
           const idx = Math.floor(Math.random() * s.chars.length);
           s.chars[idx] = randomGlyph();
@@ -148,13 +147,13 @@
           ctx.shadowColor = pal.glow;
           ctx.shadowBlur = 10;
           ctx.fillStyle = pal.head;
-          drawChar(s.chars[i], s.x, py, fs);
+          drawChar(s.chars[i], s.x, py);
           ctx.shadowBlur = 0;
         } else {
           const t = 1 - i / s.len;
           const alpha = s.isFar ? t * 0.42 : Math.pow(t, 1.35) * 0.88;
           ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`;
-          drawChar(s.chars[i], s.x, py, fs);
+          drawChar(s.chars[i], s.x, py);
         }
       }
     }

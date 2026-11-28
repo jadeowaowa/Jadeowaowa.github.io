@@ -9,38 +9,60 @@
   let topZ = 30;
 
   function isMobile() {
-    return window.innerWidth <= 920;
+    return window.innerWidth <= 960;
   }
 
-  // === Staggered Initial Desktop Composition ===
+  // Tight, balanced widescreen desktop composition
   function layoutDesktop() {
     if (isMobile()) return;
     const W = window.innerWidth;
     const H = window.innerHeight - 40;
-    const rail = 108;
-    const usableW = W - rail - 20;
-    const stageW = Math.min(usableW, 1280);
-    const ox = rail + Math.max(0, Math.floor((usableW - stageW) * 0.35));
+    const rail = 106;
+    const availW = W - rail - 24;
 
     const sys = document.getElementById("win-sys");
     const exp = document.getElementById("win-explorer");
     const cmd = document.getElementById("win-cmd");
     const magi = document.getElementById("win-magi");
 
-    const expW = Math.min(620, Math.max(500, Math.floor(stageW * 0.52)));
-    const sysW = Math.min(455, Math.max(400, Math.floor(stageW * 0.38)));
-    const cmdW = Math.min(500, Math.max(420, Math.floor(stageW * 0.42)));
-    const magiW = 375;
+    const maxCluster = Math.min(availW, 1280);
+    const sysW = Math.min(525, Math.max(430, Math.floor(maxCluster * 0.41)));
+    const expW = Math.min(710, Math.max(540, Math.floor(maxCluster * 0.56)));
+    const cmdW = Math.min(585, Math.max(460, Math.floor(maxCluster * 0.46)));
+    const magiW = Math.min(460, Math.max(390, Math.floor(maxCluster * 0.37)));
 
     sys.style.width = `${sysW}px`;
     exp.style.width = `${expW}px`;
     cmd.style.width = `${cmdW}px`;
     magi.style.width = `${magiW}px`;
 
-    place(sys, ox, Math.min(36, Math.floor(H * 0.04)));
-    place(exp, Math.min(W - expW - 18, ox + sysW + 22), Math.min(54, Math.floor(H * 0.06)));
-    place(cmd, ox + 22, Math.max(280, Math.min(H - 295, Math.floor(H * 0.50))));
-    place(magi, Math.min(W - magiW - 22, ox + cmdW + 64), Math.max(320, Math.min(H - 275, Math.floor(H * 0.56))));
+    const topGap = 24;
+    const clusterW = sysW + expW + topGap;
+    const ox = rail + Math.max(0, Math.floor((availW - clusterW) * 0.48));
+
+    const sysH = sys.offsetHeight || 340;
+    const expH = exp.offsetHeight || 425;
+    const cmdH = cmd.offsetHeight || 295;
+    const magiH = magi.offsetHeight || 255;
+
+    const totalH = Math.max(sysH + cmdH, expH + magiH) + 22;
+    const topY = Math.max(16, Math.floor((H - totalH) * 0.42));
+
+    const sysX = ox;
+    const sysY = topY;
+    const expX = Math.min(W - expW - 16, ox + sysW + topGap);
+    const expY = topY + 12;
+
+    const cmdX = ox + 28;
+    const cmdY = Math.min(H - cmdH - 14, sysY + sysH + 20);
+
+    const magiX = Math.min(W - magiW - 18, Math.max(cmdX + cmdW + 24, expX + 44));
+    const magiY = Math.min(H - magiH - 14, expY + expH + 18);
+
+    place(sys, sysX, sysY);
+    place(exp, expX, expY);
+    place(cmd, cmdX, cmdY);
+    place(magi, magiX, magiY);
   }
 
   function place(win, x, y) {
@@ -48,7 +70,6 @@
     win.style.top = `${Math.max(8, Math.round(y))}px`;
   }
 
-  // === Window Manager ===
   function focusWindow(win) {
     windows.forEach((w) => w.classList.remove("active"));
     if (win && !win.classList.contains("minimized") && !win.classList.contains("closed")) {
@@ -91,9 +112,7 @@
   }
 
   function resetDesktop() {
-    windows.forEach((w) => {
-      w.classList.remove("minimized", "closed", "maximized");
-    });
+    windows.forEach((w) => w.classList.remove("minimized", "closed", "maximized"));
     layoutDesktop();
     focusWindow(document.getElementById("win-explorer"));
     closeStart();
@@ -138,7 +157,6 @@
     startBtn.setAttribute("aria-expanded", "false");
   }
 
-  // Dragging & Controls
   windows.forEach((win) => {
     win.addEventListener("pointerdown", () => {
       if (!win.classList.contains("active")) focusWindow(win);
@@ -192,14 +210,13 @@
     });
   });
 
-  // Open window buttons (Desktop icons & sidebar)
   document.querySelectorAll("[data-open]").forEach((el) => {
     el.addEventListener("click", () => {
       openWindow(document.getElementById(el.dataset.open));
     });
   });
 
-  // === APP 1: System Properties Tabs ===
+  // System Properties Tabs
   const tabs = document.querySelectorAll(".xp-tab");
   const panels = document.querySelectorAll(".tab-panel");
   tabs.forEach((tab) => {
@@ -215,7 +232,7 @@
     });
   });
 
-  // === APP 2: C:\Projects Explorer ===
+  // C:\Projects Explorer
   const PROJECTS = {
     scarlett: {
       path: "C:\\Users\\Jade\\Projects\\scarlett-layer",
@@ -244,7 +261,7 @@
       url: "https://github.com/jadeowaowa",
       body: [
         "I build low-level Windows tooling, graphics translation layers, and Rust utilities. Also studying Paralegal Studies at Northern Virginia Community College.",
-        "Try typing 'help' inside cmd.exe or click 'Run Quorum' in the MAGI-01 window to test the live widgets."
+        "Try typing 'help' or 'rain blue' inside cmd.exe, or click 'Run Quorum' in the MAGI-01 window."
       ]
     }
   };
@@ -293,7 +310,7 @@
     });
   });
 
-  // === APP 3: Working cmd.exe ===
+  // Working cmd.exe
   const cmdScreen = document.getElementById("cmd-screen");
   const cmdOutput = document.getElementById("cmd-output");
   const cmdForm = document.getElementById("cmd-form");
@@ -403,7 +420,7 @@
     }
   });
 
-  // === APP 4: S.C. MAGI-01 Live Quorum Simulation ===
+  // S.C. MAGI-01 Live Quorum Simulation
   let blockNum = 42;
   let quorumBusy = false;
   const magiRunBtn = document.getElementById("magi-run");
@@ -462,7 +479,7 @@
 
   magiRunBtn.addEventListener("click", triggerQuorum);
 
-  // Start menu & tray wiring
+  // Start menu & tray
   startBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     const open = startMenu.hidden;
@@ -502,7 +519,6 @@
   updateClock();
   setInterval(updateClock, 15000);
 
-  // Init
   selectProject("scarlett");
   bootCmd();
   renderStartApps();

@@ -4,15 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jade Arnett — Desktop</title>
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
-  <div class="wallpaper" aria-hidden="true">
-    <div class="glow glow-a"></div>
-    <div class="glow glow-b"></div>
-    <div class="arc arc-a"></div>
-    <div class="arc arc-b"></div>
-  </div>
+  <canvas class="rain-canvas" id="rain-canvas" aria-hidden="true"></canvas>
+  <div class="wallpaper-scrim" aria-hidden="true"></div>
 
   <!-- Left Vertical Desktop Icon Rail -->
   <aside class="icon-rail" aria-label="Desktop shortcuts">
@@ -69,7 +65,7 @@
   <!-- Desktop Window Stage -->
   <main class="stage" id="stage">
 
-    <!-- WINDOW 1: System Properties (Tabbed Profile / Experience / Education) -->
+    <!-- WINDOW 1: System Properties -->
     <section class="window" id="win-sys" data-title="System Properties" data-short="System Info">
       <div class="titlebar">
         <div class="title-left">
@@ -91,13 +87,9 @@
             <button class="xp-tab" type="button" role="tab" data-tab="tab-education" aria-selected="false">Education &amp; Certs</button>
           </div>
 
-          <!-- Tab 1: General -->
           <div class="tab-panel active" id="tab-general" role="tabpanel">
             <div class="sys-header">
-              <div class="sys-emblem" aria-hidden="true">
-                <div class="emblem-ring"></div>
-                <span>JA</span>
-              </div>
+              <div class="sys-emblem" aria-hidden="true"><span>JA</span></div>
               <div>
                 <h1 class="sys-name">Jade Arnett</h1>
                 <div class="sys-role">Systems Developer &amp; Paralegal Studies Student</div>
@@ -125,7 +117,6 @@
             </div>
           </div>
 
-          <!-- Tab 2: Experience -->
           <div class="tab-panel" id="tab-experience" role="tabpanel">
             <div class="scroll-pane">
               <div class="exp-item">
@@ -166,7 +157,6 @@
             </div>
           </div>
 
-          <!-- Tab 3: Education & Certs -->
           <div class="tab-panel" id="tab-education" role="tabpanel">
             <div class="edu-block">
               <div class="exp-top">
@@ -195,7 +185,7 @@
       </div>
     </section>
 
-    <!-- WINDOW 2: C:\Projects (Windows Explorer) -->
+    <!-- WINDOW 2: C:\Projects Explorer -->
     <section class="window active" id="win-explorer" data-title="C:\Users\Jade\Projects" data-short="C:\Projects">
       <div class="titlebar">
         <div class="title-left">
@@ -264,7 +254,7 @@
       </div>
     </section>
 
-    <!-- WINDOW 3: cmd.exe (Working Terminal) -->
+    <!-- WINDOW 3: cmd.exe -->
     <section class="window" id="win-cmd" data-title="C:\WINDOWS\system32\cmd.exe" data-short="cmd.exe">
       <div class="titlebar">
         <div class="title-left">
@@ -289,7 +279,7 @@
       </div>
     </section>
 
-    <!-- WINDOW 4: S.C. MAGI-01 Advisory Quorum Monitor -->
+    <!-- WINDOW 4: S.C. MAGI-01 Quorum Monitor -->
     <section class="window" id="win-magi" data-title="S.C. MAGI-01 // Quorum Monitor" data-short="MAGI-01">
       <div class="titlebar">
         <div class="title-left">
@@ -391,7 +381,7 @@
     </div>
   </footer>
 
-  <script src="rain.js?v=6"></script>
-  <script src="script.js?v=6"></script>
+  <script src="rain.js?v=7"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
