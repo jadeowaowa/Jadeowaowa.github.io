@@ -76,7 +76,7 @@
     const maxCluster = Math.min(availW, 1280);
     const sysW = Math.min(525, Math.max(430, Math.floor(maxCluster * 0.41)));
     const expW = Math.min(710, Math.max(540, Math.floor(maxCluster * 0.56)));
-    const cmdW = Math.min(585, Math.max(460, Math.floor(maxCluster * 0.46)));
+    const cmdW = sysW;
     const magiW = Math.min(460, Math.max(390, Math.floor(maxCluster * 0.37)));
 
     sys.style.width = `${sysW}px`;
@@ -106,7 +106,7 @@
     const expX = Math.min(W - expW - 16, ox + sysW + topGap);
     const expY = topY + 12;
 
-    const cmdX = ox + 28;
+    const cmdX = ox;
     const cmdY = Math.min(H - cmdH - 14, sysY + sysH + 20);
 
     const magiX = Math.min(W - magiW - 18, Math.max(cmdX + cmdW + 24, expX + 44));
@@ -467,7 +467,7 @@
   const cmdInput = document.getElementById("cmd-input");
   const CMD_LIST = [
     "help", "whoami", "dir", "ls", "scarlett", "magi",
-    "exp", "edu", "contact", "quorum",
+    "exp", "edu", "contact", "resume", "quorum",
     "rain blue", "rain green", "rain pause",
     "sound on", "sound off", "reset", "cls", "clear"
   ];
@@ -510,7 +510,7 @@
     const cmd = trimmed.toLowerCase();
 
     if (cmd === "help") {
-      printCmd("Commands: whoami, dir, scarlett, magi, exp, edu, contact, quorum,");
+      printCmd("Commands: whoami, dir, scarlett, magi, exp, edu, contact, resume, quorum,");
       printCmd("          rain [blue|green|pause], sound [on|off], reset, cls");
     } else if (cmd === "whoami") {
       printCmd("Jade Arnett — Rust / C++ / Python / Direct3D 12 developer.");
@@ -528,7 +528,7 @@
       openWindow(document.getElementById("win-magi"));
       printCmd("Focused S.C. MAGI-01 monitor.", "ok");
     } else if (cmd === "exp") {
-      printCmd("2025–Now  Computer Sales Expert @ BDS Connected Solutions (Qualcomm)");
+      printCmd("2025–2026 Computer Sales Expert @ BDS Connected Solutions (Qualcomm)");
       printCmd("2026      Receptionist @ Woofgang Bakery");
       printCmd("2024–2025 Head Cashier / Cashier @ Lowe's Companies, Inc.");
       printCmd("2022–2023 Teen Court Advocate @ Fayette County District Courts");
@@ -539,6 +539,9 @@
       printCmd("Email:    jademichellearnett@gmail.com");
       printCmd("GitHub:   https://github.com/jadeowaowa");
       printCmd("LinkedIn: https://www.linkedin.com/in/jadearnett");
+    } else if (cmd === "resume") {
+      window.open("resume.pdf", "_blank", "noopener");
+      printCmd("Opening resume.pdf in a new tab...", "ok");
     } else if (cmd === "quorum") {
       openWindow(document.getElementById("win-magi"));
       triggerQuorum();
