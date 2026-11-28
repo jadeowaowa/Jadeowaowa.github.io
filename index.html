@@ -3,259 +3,393 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JADE.ARNETT // XP.DESKTOP</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <title>Jade Arnett — Desktop</title>
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
-  <div class="desktop" id="desktop">
-    <!-- Desktop Quick-Launch Icons -->
-    <nav class="desktop-icons" aria-label="Quick links">
-      <a class="desk-icon" href="https://github.com/jadeowaowa" target="_blank" rel="noopener">
-        <span class="ico-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
-        </span>
-        <span>GitHub</span>
-      </a>
-      <a class="desk-icon" href="https://github.com/jadeowaowa/scarlett-layer" target="_blank" rel="noopener">
-        <span class="ico-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 9l3 3-3 3M13 15h3"/></svg>
-        </span>
-        <span>Scarlett</span>
-      </a>
-      <a class="desk-icon" href="https://www.linkedin.com/in/jadearnett" target="_blank" rel="noopener">
-        <span class="ico-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V22h-4V8zm7.5 0h3.8v1.9h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V22h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V22h-4V8z"/></svg>
-        </span>
-        <span>LinkedIn</span>
-      </a>
-      <a class="desk-icon" href="mailto:jademichellearnett@gmail.com">
-        <span class="ico-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        </span>
-        <span>Email</span>
-      </a>
-      <button class="desk-icon" type="button" id="desk-reset-btn">
-        <span class="ico-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-        </span>
-        <span>Reset UI</span>
-      </button>
-    </nav>
+  <div class="wallpaper" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="arc arc-a"></div>
+    <div class="arc arc-b"></div>
+  </div>
 
-    <!-- Full-Width Hero Window -->
-    <section class="window active" id="win-home" data-title="Home — Jade Arnett" data-icon="✦">
+  <!-- Left Vertical Desktop Icon Rail -->
+  <aside class="icon-rail" aria-label="Desktop shortcuts">
+    <button class="desk-icon" type="button" data-open="win-sys">
+      <span class="ico-badge ico-sys" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      </span>
+      <span>System Info</span>
+    </button>
+
+    <button class="desk-icon" type="button" data-open="win-explorer">
+      <span class="ico-badge ico-dir" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+      </span>
+      <span>Projects</span>
+    </button>
+
+    <button class="desk-icon" type="button" data-open="win-cmd">
+      <span class="ico-badge ico-cmd" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-5-6-5M12 19h8"/></svg>
+      </span>
+      <span>cmd.exe</span>
+    </button>
+
+    <button class="desk-icon" type="button" data-open="win-magi">
+      <span class="ico-badge ico-magi" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 3 21 19 3 19"/><circle cx="12" cy="14" r="2"/></svg>
+      </span>
+      <span>MAGI-01</span>
+    </button>
+
+    <a class="desk-icon" href="https://github.com/jadeowaowa" target="_blank" rel="noopener">
+      <span class="ico-badge ico-ext" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+      </span>
+      <span>GitHub</span>
+    </a>
+
+    <a class="desk-icon" href="https://www.linkedin.com/in/jadearnett" target="_blank" rel="noopener">
+      <span class="ico-badge ico-ext" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V22h-4V8zm7.5 0h3.8v1.9h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V22h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V22h-4V8z"/></svg>
+      </span>
+      <span>LinkedIn</span>
+    </a>
+
+    <a class="desk-icon" href="mailto:jademichellearnett@gmail.com">
+      <span class="ico-badge ico-ext" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </span>
+      <span>Mail</span>
+    </a>
+  </aside>
+
+  <!-- Desktop Window Stage -->
+  <main class="stage" id="stage">
+
+    <!-- WINDOW 1: System Properties (Tabbed Profile / Experience / Education) -->
+    <section class="window" id="win-sys" data-title="System Properties" data-short="System Info">
       <div class="titlebar">
-        <div class="titlebar-text">
-          <span class="win-icon">✦</span> HOME &mdash; C:\USERS\JADE_ARNETT
+        <div class="title-left">
+          <span class="tb-dot"></span>
+          <span>System Properties</span>
         </div>
         <div class="win-controls">
-          <button class="ctrl" type="button" data-action="minimize" title="Minimize" aria-label="Minimize Home">_</button>
-          <button class="ctrl" type="button" data-action="maximize" title="Maximize" aria-label="Maximize Home">□</button>
-          <button class="ctrl close" type="button" data-action="close" title="Close" aria-label="Close Home">×</button>
+          <button class="ctrl" type="button" data-action="minimize" aria-label="Minimize">_</button>
+          <button class="ctrl" type="button" data-action="maximize" aria-label="Maximize">□</button>
+          <button class="ctrl close" type="button" data-action="close" aria-label="Close">×</button>
         </div>
       </div>
-      <div class="window-body hero-body">
-        <div class="hero-top">
-          <div>
-            <h1>JADE ARNETT <span class="slash">//</span> SYSTEMS DEVELOPER &amp; PARALEGAL STUDIES STUDENT</h1>
-            <div class="chip-row">
-              <span class="chip">[ RUST ]</span>
-              <span class="chip">[ C++ ]</span>
-              <span class="chip">[ PYTHON ]</span>
-              <span class="chip">[ DIRECT3D 12 ]</span>
-              <span class="chip">[ SYSTEMS ]</span>
+
+      <div class="window-frame">
+        <div class="dialog-body">
+          <div class="xp-tabs" role="tablist">
+            <button class="xp-tab active" type="button" role="tab" data-tab="tab-general" aria-selected="true">General</button>
+            <button class="xp-tab" type="button" role="tab" data-tab="tab-experience" aria-selected="false">Experience</button>
+            <button class="xp-tab" type="button" role="tab" data-tab="tab-education" aria-selected="false">Education &amp; Certs</button>
+          </div>
+
+          <!-- Tab 1: General -->
+          <div class="tab-panel active" id="tab-general" role="tabpanel">
+            <div class="sys-header">
+              <div class="sys-emblem" aria-hidden="true">
+                <div class="emblem-ring"></div>
+                <span>JA</span>
+              </div>
+              <div>
+                <h1 class="sys-name">Jade Arnett</h1>
+                <div class="sys-role">Systems Developer &amp; Paralegal Studies Student</div>
+                <div class="sys-loc">Falls Church, Virginia</div>
+              </div>
+            </div>
+
+            <dl class="spec-grid">
+              <dt>Languages</dt>
+              <dd>Rust, C++, Python, PowerShell</dd>
+              <dt>Focus</dt>
+              <dd>Direct3D 12 shims, shader translation, local LLM agents, Windows tooling</dd>
+              <dt>Education</dt>
+              <dd>Northern Virginia Community College (A.A.S. Paralegal, 2026–2028)</dd>
+              <dt>Contact</dt>
+              <dd><a href="mailto:jademichellearnett@gmail.com">jademichellearnett@gmail.com</a></dd>
+            </dl>
+
+            <div class="action-row">
+              <a class="glass-btn primary" href="https://github.com/jadeowaowa" target="_blank" rel="noopener">GitHub</a>
+              <a class="glass-btn" href="https://www.linkedin.com/in/jadearnett" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="glass-btn" href="mailto:jademichellearnett@gmail.com">Email</a>
+              <!-- Uncomment after uploading a redacted resume.pdf (no street address/phone) -->
+              <!-- <a class="glass-btn" href="resume.pdf" target="_blank" rel="noopener">Resume PDF</a> -->
             </div>
           </div>
-          <div class="status-pill">
-            <span class="led"></span> OPEN FOR BOUNTIES &amp; ROLES
+
+          <!-- Tab 2: Experience -->
+          <div class="tab-panel" id="tab-experience" role="tabpanel">
+            <div class="scroll-pane">
+              <div class="exp-item">
+                <div class="exp-top">
+                  <strong>BDS Connected Solutions (Qualcomm)</strong>
+                  <span>Oct 2025 – Present</span>
+                </div>
+                <div class="exp-sub">Computer Sales Expert &middot; Vienna, VA</div>
+                <p>Represent Qualcomm Snapdragon hardware on the floor, lead holiday sales performance, and break down device architecture for customers.</p>
+              </div>
+
+              <div class="exp-item">
+                <div class="exp-top">
+                  <strong>Woofgang Bakery</strong>
+                  <span>Apr 2026 – Sep 2026</span>
+                </div>
+                <div class="exp-sub">Receptionist &middot; Falls Church, VA</div>
+                <p>Ran daily appointment scheduling, client intake, and VoIP/email communication.</p>
+              </div>
+
+              <div class="exp-item">
+                <div class="exp-top">
+                  <strong>Lowe's Companies, Inc.</strong>
+                  <span>May 2024 – Nov 2025</span>
+                </div>
+                <div class="exp-sub">Head Cashier &amp; Cashier &middot; Richmond &amp; Lexington, KY</div>
+                <p>Coordinated shift break rotations, handled escalated customer resolutions, and managed multi-line VoIP and POS operations.</p>
+              </div>
+
+              <div class="exp-item">
+                <div class="exp-top">
+                  <strong>Fayette County District Courts</strong>
+                  <span>Aug 2022 – Apr 2023</span>
+                </div>
+                <div class="exp-sub">Teen Court Advocate &middot; Youth Diversion Program</div>
+                <p>Drafted case filings and argued diversion dispositions on behalf of at-risk youth.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Education & Certs -->
+          <div class="tab-panel" id="tab-education" role="tabpanel">
+            <div class="edu-block">
+              <div class="exp-top">
+                <strong>Northern Virginia Community College</strong>
+                <span>2026 – 2028</span>
+              </div>
+              <div class="exp-sub">A.A.S. Legal Assistant / Paralegal</div>
+            </div>
+
+            <div class="edu-block">
+              <div class="exp-top">
+                <strong>Frederick Douglass High School</strong>
+                <span>Class of 2023</span>
+              </div>
+              <div class="exp-sub">High School Diploma &middot; 3.9 GPA</div>
+            </div>
+
+            <div class="cert-heading">Certifications</div>
+            <ul class="cert-list">
+              <li>Windows 11 Essentials (2026 Edition)</li>
+              <li>Gaming Essentials (2025–2026)</li>
+              <li>M365 Essentials (2025–2026)</li>
+            </ul>
           </div>
         </div>
-        <p class="bio">
-          Building low-level tooling, graphics translation layers, and local-first distributed consensus engines.
-          Northern Virginia Community College &middot; Falls Church, VA.
-        </p>
-        <nav class="btn-row">
-          <a class="xp-btn primary" href="https://github.com/jadeowaowa" target="_blank" rel="noopener">GITHUB: @jadeowaowa</a>
-          <a class="xp-btn" href="https://www.linkedin.com/in/jadearnett" target="_blank" rel="noopener">LINKEDIN: /in/jadearnett</a>
-          <a class="xp-btn" href="mailto:jademichellearnett@gmail.com">EMAIL: jademichellearnett@gmail.com</a>
-          <!-- Uncomment once you add a redacted resume.pdf (no home address or phone number) -->
-          <!-- <a class="xp-btn" href="resume.pdf" target="_blank" rel="noopener">RESUME (PDF)</a> -->
-        </nav>
       </div>
     </section>
 
-    <!-- Two-Column Desktop Grid -->
-    <div class="grid">
-      <!-- Left Column: Projects -->
-      <div class="col">
-        <article class="window" id="win-scarlett" data-title="Scarlett Layer" data-icon="◆">
-          <div class="titlebar">
-            <div class="titlebar-text">
-              <span class="win-icon">◆</span> PROJECT_01 // SCARLETT LAYER [ACTIVE]
-            </div>
-            <div class="win-controls">
-              <button class="ctrl" type="button" data-action="minimize" title="Minimize" aria-label="Minimize Scarlett Layer">_</button>
-              <button class="ctrl" type="button" data-action="maximize" title="Maximize" aria-label="Maximize Scarlett Layer">□</button>
-              <button class="ctrl close" type="button" data-action="close" title="Close" aria-label="Close Scarlett Layer">×</button>
-            </div>
-          </div>
-          <div class="window-body">
-            <div class="stack-bar">C++ &bull; Rust &bull; Direct3D 12 &bull; Windows</div>
-            <p><strong>OBJECTIVE:</strong> Translating Xbox Scarlett Direct3D 12 API calls and RDNA2 shaders to execute natively on Windows PC hardware.</p>
-            <p><strong>TECHNICAL CHALLENGE:</strong> Implementing custom D3D12 device/command queue shims and an RDNA2 shader lifting and translation pipeline.</p>
-            <p><strong>STATUS:</strong> Functional compatibility layer capable of booting modern console binaries on Windows desktop GPUs.</p>
-            <div class="card-footer">
-              <a class="xp-btn primary" href="https://github.com/jadeowaowa/scarlett-layer" target="_blank" rel="noopener">github.com/jadeowaowa/scarlett-layer &#8599;</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="window" id="win-magi" data-title="S.C. MAGI-01" data-icon="◆">
-          <div class="titlebar">
-            <div class="titlebar-text">
-              <span class="win-icon">◆</span> PROJECT_02 // S.C. MAGI-01 [IN DEVELOPMENT]
-            </div>
-            <div class="win-controls">
-              <button class="ctrl" type="button" data-action="minimize" title="Minimize" aria-label="Minimize MAGI-01">_</button>
-              <button class="ctrl" type="button" data-action="maximize" title="Maximize" aria-label="Maximize MAGI-01">□</button>
-              <button class="ctrl close" type="button" data-action="close" title="Close" aria-label="Close MAGI-01">×</button>
-            </div>
-          </div>
-          <div class="window-body">
-            <div class="stack-bar">Rust &bull; Local LLM (Qwen3.5) &bull; Ed25519 &bull; SHA-256</div>
-            <p><strong>OBJECTIVE:</strong> Local-first advisory quorum engine to evaluate and gate system commands before execution.</p>
-            <p><strong>ARCHITECTURE:</strong> Three-node consensus (Melchior, Balthasar, Casper) combining deterministic rules with local agentic LLM inference, Ed25519 cryptographic voting, and a SHA-256 hash-chained audit ledger.</p>
-            <p><strong>STATUS:</strong> Core quorum logic, human-in-the-loop enactment gate, and retro terminal interface in active local development.</p>
-          </div>
-        </article>
+    <!-- WINDOW 2: C:\Projects (Windows Explorer) -->
+    <section class="window active" id="win-explorer" data-title="C:\Users\Jade\Projects" data-short="C:\Projects">
+      <div class="titlebar">
+        <div class="title-left">
+          <span class="tb-dot"></span>
+          <span>C:\Users\Jade\Projects</span>
+        </div>
+        <div class="win-controls">
+          <button class="ctrl" type="button" data-action="minimize" aria-label="Minimize">_</button>
+          <button class="ctrl" type="button" data-action="maximize" aria-label="Maximize">□</button>
+          <button class="ctrl close" type="button" data-action="close" aria-label="Close">×</button>
+        </div>
       </div>
 
-      <!-- Right Column: Experience & Education -->
-      <div class="col">
-        <section class="window" id="win-exp" data-title="Experience" data-icon="▸">
-          <div class="titlebar">
-            <div class="titlebar-text">
-              <span class="win-icon">▸</span> EXPERIENCE // TIMELINE
+      <div class="window-frame">
+        <div class="menubar" aria-hidden="true">
+          <span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span>
+        </div>
+        <div class="addressbar">
+          <span class="addr-label">Address</span>
+          <div class="addr-input" id="explorer-addr">C:\Users\Jade\Projects\scarlett-layer</div>
+          <a class="addr-go" id="explorer-go" href="https://github.com/jadeowaowa/scarlett-layer" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+
+        <div class="explorer-shell">
+          <div class="explorer-side">
+            <div class="side-card">
+              <div class="side-title">Project Tasks</div>
+              <button class="side-link" type="button" data-select-proj="scarlett">Inspect Scarlett Layer</button>
+              <button class="side-link" type="button" data-select-proj="magi">Inspect S.C. MAGI-01</button>
+              <button class="side-link" type="button" data-open="win-cmd">Open cmd.exe here</button>
             </div>
-            <div class="win-controls">
-              <button class="ctrl" type="button" data-action="minimize" title="Minimize" aria-label="Minimize Experience">_</button>
-              <button class="ctrl" type="button" data-action="maximize" title="Maximize" aria-label="Maximize Experience">□</button>
-              <button class="ctrl close" type="button" data-action="close" title="Close" aria-label="Close Experience">×</button>
+            <div class="side-card">
+              <div class="side-title">External</div>
+              <a class="side-link" href="https://github.com/jadeowaowa/scarlett-layer" target="_blank" rel="noopener">Scarlett Repo ↗</a>
+              <a class="side-link" href="https://github.com/jadeowaowa" target="_blank" rel="noopener">All GitHub Repos ↗</a>
             </div>
           </div>
-          <div class="window-body timeline">
-            <div class="job">
-              <div class="job-head">
-                <strong>BDS Connected Solutions (Qualcomm)</strong>
-                <span class="date">Oct 2025 &ndash; Present</span>
-              </div>
-              <div class="role">Computer Sales Expert &middot; Vienna, VA</div>
-              <p>Advocate for Snapdragon-powered hardware, drive record holiday sales, and translate technical specs for customers.</p>
+
+          <div class="explorer-main">
+            <div class="file-list" role="listbox" aria-label="Projects">
+              <button class="file-row selected" type="button" data-select-proj="scarlett">
+                <span class="file-name"><span class="f-ico dir"></span>scarlett-layer</span>
+                <span class="file-type">C++ / Rust / D3D12</span>
+                <span class="file-state live">Public</span>
+              </button>
+              <button class="file-row" type="button" data-select-proj="magi">
+                <span class="file-name"><span class="f-ico dir"></span>sc-magi-01</span>
+                <span class="file-type">Rust / Qwen3.5 / Ed25519</span>
+                <span class="file-state wip">Local Dev</span>
+              </button>
+              <button class="file-row" type="button" data-select-proj="readme">
+                <span class="file-name"><span class="f-ico txt"></span>README.txt</span>
+                <span class="file-type">Notes</span>
+                <span class="file-state">1 KB</span>
+              </button>
             </div>
 
-            <div class="job">
-              <div class="job-head">
-                <strong>Woofgang Bakery</strong>
-                <span class="date">Apr 2026 &ndash; Sep 2026</span>
-              </div>
-              <div class="role">Receptionist &middot; Falls Church, VA</div>
-              <p>Managed daily scheduling, client intake, and multi-channel communication via email and VoIP.</p>
-            </div>
-
-            <div class="job">
-              <div class="job-head">
-                <strong>Lowe's Companies, Inc.</strong>
-                <span class="date">May 2024 &ndash; Nov 2025</span>
-              </div>
-              <div class="role">Head Cashier &amp; Cashier &middot; Richmond &amp; Lexington, KY</div>
-              <p>Managed shift break schedules, resolved escalated customer issues, and operated multi-line VoIP and POS systems.</p>
-            </div>
-
-            <div class="job">
-              <div class="job-head">
-                <strong>Fayette County District Courts</strong>
-                <span class="date">Aug 2022 &ndash; Apr 2023</span>
-              </div>
-              <div class="role">Teen Court Advocate &middot; Youth Diversion Program</div>
-              <p>Prepared legal documents and presented arguments on behalf of at-risk youth in diversion proceedings.</p>
-            </div>
+            <div class="preview-pane" id="explorer-preview"></div>
           </div>
-        </section>
+        </div>
 
-        <section class="window" id="win-edu" data-title="Education &amp; Certs" data-icon="★">
-          <div class="titlebar">
-            <div class="titlebar-text">
-              <span class="win-icon">★</span> EDUCATION &amp; CERTS
-            </div>
-            <div class="win-controls">
-              <button class="ctrl" type="button" data-action="minimize" title="Minimize" aria-label="Minimize Education">_</button>
-              <button class="ctrl" type="button" data-action="maximize" title="Maximize" aria-label="Maximize Education">□</button>
-              <button class="ctrl close" type="button" data-action="close" title="Close" aria-label="Close Education">×</button>
-            </div>
-          </div>
-          <div class="window-body">
-            <p class="edu-title"><strong>Northern Virginia Community College</strong></p>
-            <p class="role">A.A.S. Legal Assistant / Paralegal (2026 &ndash; 2028)</p>
-            <div class="chip-row" style="margin-top: 0.75rem;">
-              <span class="chip">Windows 11 Essentials (2026)</span>
-              <span class="chip">Gaming Essentials (2025&ndash;2026)</span>
-              <span class="chip">M365 Essentials (2025&ndash;2026)</span>
-            </div>
-          </div>
-        </section>
+        <div class="statusbar">
+          <span id="explorer-status">3 objects</span>
+          <span>My Computer</span>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- XP Start Menu Popup -->
+    <!-- WINDOW 3: cmd.exe (Working Terminal) -->
+    <section class="window" id="win-cmd" data-title="C:\WINDOWS\system32\cmd.exe" data-short="cmd.exe">
+      <div class="titlebar">
+        <div class="title-left">
+          <span class="tb-dot"></span>
+          <span>C:\WINDOWS\system32\cmd.exe</span>
+        </div>
+        <div class="win-controls">
+          <button class="ctrl" type="button" data-action="minimize" aria-label="Minimize">_</button>
+          <button class="ctrl" type="button" data-action="maximize" aria-label="Maximize">□</button>
+          <button class="ctrl close" type="button" data-action="close" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <div class="window-frame">
+        <div class="cmd-screen" id="cmd-screen">
+          <div class="cmd-output" id="cmd-output"></div>
+          <form class="cmd-form" id="cmd-form" autocomplete="off">
+            <label class="cmd-prompt" for="cmd-input">C:\Users\Jade&gt;</label>
+            <input class="cmd-input" id="cmd-input" type="text" spellcheck="false" aria-label="Command prompt input" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINDOW 4: S.C. MAGI-01 Advisory Quorum Monitor -->
+    <section class="window" id="win-magi" data-title="S.C. MAGI-01 // Quorum Monitor" data-short="MAGI-01">
+      <div class="titlebar">
+        <div class="title-left">
+          <span class="tb-dot amber"></span>
+          <span>S.C. MAGI-01 // Advisory Quorum</span>
+        </div>
+        <div class="win-controls">
+          <button class="ctrl" type="button" data-action="minimize" aria-label="Minimize">_</button>
+          <button class="ctrl" type="button" data-action="maximize" aria-label="Maximize">□</button>
+          <button class="ctrl close" type="button" data-action="close" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <div class="window-frame">
+        <div class="magi-body">
+          <div class="magi-top">
+            <span class="magi-id">ED25519 + SHA-256 AUDIT GATE</span>
+            <span class="magi-seq" id="magi-seq">BLOCK #0042</span>
+          </div>
+
+          <div class="magi-nodes">
+            <div class="magi-node" id="node-melchior">
+              <div class="node-name">MELCHIOR-1</div>
+              <div class="node-role">Rules Engine</div>
+              <div class="node-vote">STANDBY</div>
+            </div>
+            <div class="magi-node" id="node-balthasar">
+              <div class="node-name">BALTHASAR-2</div>
+              <div class="node-role">Qwen3.5 Local</div>
+              <div class="node-vote">STANDBY</div>
+            </div>
+            <div class="magi-node" id="node-casper">
+              <div class="node-name">CASPER-3</div>
+              <div class="node-role">Policy Audit</div>
+              <div class="node-vote">STANDBY</div>
+            </div>
+          </div>
+
+          <div class="magi-cmd-row">
+            <select class="magi-select" id="magi-select" aria-label="Select command to evaluate">
+              <option value="safe">d3d12_shim --load-rdna2</option>
+              <option value="audit">cargo test --workspace --locked</option>
+              <option value="danger">rm -rf C:\Windows\System32</option>
+            </select>
+            <button class="glass-btn primary" type="button" id="magi-run">Run Quorum</button>
+          </div>
+
+          <div class="magi-log" id="magi-log">
+            Awaiting proposal. Select a command and run a 3-node vote.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Start Menu -->
   <div class="start-menu" id="start-menu" hidden>
-    <div class="start-header">
-      <div class="avatar">JA</div>
+    <div class="start-head">
+      <div class="start-avatar">JA</div>
       <div>
-        <div class="start-name">Jade Arnett</div>
-        <div class="start-sub">jadeowaowa.github.io</div>
+        <div class="start-user">Jade Arnett</div>
+        <div class="start-host">jadeowaowa.github.io</div>
       </div>
     </div>
-    <div class="start-body">
-      <div class="start-col-left">
-        <div class="start-label">Windows</div>
-        <div id="start-window-list"></div>
+    <div class="start-cols">
+      <div class="start-left">
+        <div class="start-cap">Programs</div>
+        <div id="start-apps"></div>
       </div>
-      <div class="start-col-right">
-        <div class="start-label">Places</div>
-        <a class="start-item" href="https://github.com/jadeowaowa" target="_blank" rel="noopener">GitHub Profile &#8599;</a>
-        <a class="start-item" href="https://github.com/jadeowaowa/scarlett-layer" target="_blank" rel="noopener">Scarlett Layer &#8599;</a>
-        <a class="start-item" href="https://www.linkedin.com/in/jadearnett" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-        <a class="start-item" href="mailto:jademichellearnett@gmail.com">Send Email &#8599;</a>
-        <hr class="start-divider" />
-        <button class="start-item" type="button" id="start-reset-btn">Reset Window Layout</button>
-        <button class="start-item" type="button" id="start-min-all-btn">Minimize All</button>
+      <div class="start-right">
+        <div class="start-cap">Links</div>
+        <a class="start-link" href="https://github.com/jadeowaowa" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="start-link" href="https://github.com/jadeowaowa/scarlett-layer" target="_blank" rel="noopener">Scarlett Layer ↗</a>
+        <a class="start-link" href="https://www.linkedin.com/in/jadearnett" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="start-link" href="mailto:jademichellearnett@gmail.com">Email ↗</a>
+        <hr class="start-hr" />
+        <button class="start-link" type="button" id="btn-reset">Reset Desktop</button>
+        <button class="start-link" type="button" id="btn-min-all">Show Desktop</button>
       </div>
-    </div>
-    <div class="start-footer">
-      <span>Falls Church, VA</span>
-      <span>Y2K.SYS // 2026</span>
     </div>
   </div>
 
-  <!-- Bottom Windows XP Taskbar -->
-  <footer class="xp-taskbar" role="navigation" aria-label="Window taskbar">
+  <!-- Dark-Blue Cyber-Glass XP Taskbar -->
+  <footer class="taskbar" role="navigation" aria-label="Taskbar">
     <button class="start-btn" id="start-btn" type="button" aria-expanded="false" aria-controls="start-menu">
-      <span class="win-logo" aria-hidden="true">
-        <span class="p1"></span><span class="p2"></span><span class="p3"></span><span class="p4"></span>
+      <span class="win-flag" aria-hidden="true">
+        <span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="f4"></span>
       </span>
       start
     </button>
 
-    <div class="task-list" id="task-list"></div>
+    <div class="task-tabs" id="task-tabs"></div>
 
     <div class="tray">
-      <span class="led" title="Online"></span>
-      <span class="tray-loc">NOVA</span>
+      <button class="tray-btn" type="button" id="tray-reset" title="Reset window layout">Reset</button>
       <span class="tray-clock" id="tray-clock">--:--</span>
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

@@ -1,17 +1,54 @@
 (() => {
   const windows = Array.from(document.querySelectorAll(".window"));
-  const taskList = document.getElementById("task-list");
+  const taskTabs = document.getElementById("task-tabs");
   const startBtn = document.getElementById("start-btn");
   const startMenu = document.getElementById("start-menu");
-  const startWinList = document.getElementById("start-window-list");
+  const startApps = document.getElementById("start-apps");
   const clockEl = document.getElementById("tray-clock");
 
-  let topZ = 20;
+  let topZ = 30;
 
   function isMobile() {
-    return window.innerWidth <= 860;
+    return window.innerWidth <= 920;
   }
 
+  // === Staggered Initial Desktop Composition ===
+  function layoutDesktop() {
+    if (isMobile()) return;
+    const W = window.innerWidth;
+    const H = window.innerHeight - 40;
+    const rail = 108;
+    const usableW = W - rail - 20;
+    const stageW = Math.min(usableW, 1280);
+    const ox = rail + Math.max(0, Math.floor((usableW - stageW) * 0.35));
+
+    const sys = document.getElementById("win-sys");
+    const exp = document.getElementById("win-explorer");
+    const cmd = document.getElementById("win-cmd");
+    const magi = document.getElementById("win-magi");
+
+    const expW = Math.min(620, Math.max(500, Math.floor(stageW * 0.52)));
+    const sysW = Math.min(455, Math.max(400, Math.floor(stageW * 0.38)));
+    const cmdW = Math.min(500, Math.max(420, Math.floor(stageW * 0.42)));
+    const magiW = 375;
+
+    sys.style.width = `${sysW}px`;
+    exp.style.width = `${expW}px`;
+    cmd.style.width = `${cmdW}px`;
+    magi.style.width = `${magiW}px`;
+
+    place(sys, ox, Math.min(36, Math.floor(H * 0.04)));
+    place(exp, Math.min(W - expW - 18, ox + sysW + 22), Math.min(54, Math.floor(H * 0.06)));
+    place(cmd, ox + 22, Math.max(280, Math.min(H - 295, Math.floor(H * 0.50))));
+    place(magi, Math.min(W - magiW - 22, ox + cmdW + 64), Math.max(320, Math.min(H - 275, Math.floor(H * 0.56))));
+  }
+
+  function place(win, x, y) {
+    win.style.left = `${Math.max(10, Math.round(x))}px`;
+    win.style.top = `${Math.max(8, Math.round(y))}px`;
+  }
+
+  // === Window Manager ===
   function focusWindow(win) {
     windows.forEach((w) => w.classList.remove("active"));
     if (win && !win.classList.contains("minimized") && !win.classList.contains("closed")) {
@@ -23,10 +60,16 @@
   }
 
   function focusTopVisible() {
-    const visible = windows
+    const vis = windows
       .filter((w) => !w.classList.contains("minimized") && !w.classList.contains("closed"))
-      .sort((a, b) => (parseInt(b.style.zIndex || "0", 10) - parseInt(a.style.zIndex || "0", 10)));
-    focusWindow(visible[0] || null);
+      .sort((a, b) => parseInt(b.style.zIndex || "0", 10) - parseInt(a.style.zIndex || "0", 10));
+    focusWindow(vis[0] || null);
+  }
+
+  function openWindow(win) {
+    if (!win) return;
+    win.classList.remove("minimized", "closed");
+    focusWindow(win);
   }
 
   function minimizeWindow(win) {
@@ -35,9 +78,10 @@
     focusTopVisible();
   }
 
-  function restoreWindow(win) {
-    win.classList.remove("minimized", "closed");
-    focusWindow(win);
+  function closeWindow(win) {
+    win.classList.remove("maximized", "active");
+    win.classList.add("closed");
+    focusTopVisible();
   }
 
   function toggleMaximize(win) {
@@ -46,26 +90,17 @@
     focusWindow(win);
   }
 
-  function closeWindow(win) {
-    win.classList.remove("maximized", "active");
-    win.classList.add("closed");
-    focusTopVisible();
-  }
-
   function resetDesktop() {
     windows.forEach((w) => {
       w.classList.remove("minimized", "closed", "maximized");
-      w.dataset.tx = "0";
-      w.dataset.ty = "0";
-      w.style.transform = "";
-      w.style.zIndex = "";
     });
-    focusWindow(windows[0]);
-    closeStartMenu();
+    layoutDesktop();
+    focusWindow(document.getElementById("win-explorer"));
+    closeStart();
   }
 
   function renderTaskbar() {
-    taskList.innerHTML = "";
+    taskTabs.innerHTML = "";
     windows.forEach((win) => {
       if (win.classList.contains("closed")) return;
       const btn = document.createElement("button");
@@ -73,54 +108,44 @@
       btn.className = "task-tab";
       if (win.classList.contains("active")) btn.classList.add("active");
       if (win.classList.contains("minimized")) btn.classList.add("minimized");
-      btn.textContent = `${win.dataset.icon || ""} ${win.dataset.title || "Window"}`.trim();
+      btn.textContent = win.dataset.short || win.dataset.title;
       btn.addEventListener("click", () => {
-        if (win.classList.contains("minimized")) {
-          restoreWindow(win);
-        } else if (win.classList.contains("active")) {
-          minimizeWindow(win);
-        } else {
-          focusWindow(win);
-        }
+        if (win.classList.contains("minimized")) openWindow(win);
+        else if (win.classList.contains("active")) minimizeWindow(win);
+        else focusWindow(win);
       });
-      taskList.appendChild(btn);
+      taskTabs.appendChild(btn);
     });
   }
 
-  function renderStartWindows() {
-    startWinList.innerHTML = "";
+  function renderStartApps() {
+    startApps.innerHTML = "";
     windows.forEach((win) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "start-item";
-      btn.textContent = `${win.dataset.icon || ""} ${win.dataset.title || "Window"}`.trim();
+      btn.className = "start-link";
+      btn.textContent = win.dataset.short || win.dataset.title;
       btn.addEventListener("click", () => {
-        restoreWindow(win);
-        closeStartMenu();
+        openWindow(win);
+        closeStart();
       });
-      startWinList.appendChild(btn);
+      startApps.appendChild(btn);
     });
   }
 
-  function closeStartMenu() {
+  function closeStart() {
     startMenu.hidden = true;
     startBtn.setAttribute("aria-expanded", "false");
   }
 
-  function toggleStartMenu() {
-    const opening = startMenu.hidden;
-    startMenu.hidden = !opening;
-    startBtn.setAttribute("aria-expanded", String(opening));
-  }
-
-  // Wire up each window: focus, controls, and smooth pointer dragging
+  // Dragging & Controls
   windows.forEach((win) => {
     win.addEventListener("pointerdown", () => {
       if (!win.classList.contains("active")) focusWindow(win);
     });
 
-    const titlebar = win.querySelector(".titlebar");
-    titlebar.addEventListener("dblclick", (e) => {
+    const tb = win.querySelector(".titlebar");
+    tb.addEventListener("dblclick", (e) => {
       if (e.target.closest(".win-controls")) return;
       toggleMaximize(win);
     });
@@ -128,14 +153,14 @@
     win.querySelectorAll(".ctrl").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const action = btn.dataset.action;
-        if (action === "minimize") minimizeWindow(win);
-        else if (action === "maximize") toggleMaximize(win);
-        else if (action === "close") closeWindow(win);
+        const act = btn.dataset.action;
+        if (act === "minimize") minimizeWindow(win);
+        else if (act === "maximize") toggleMaximize(win);
+        else if (act === "close") closeWindow(win);
       });
     });
 
-    titlebar.addEventListener("pointerdown", (e) => {
+    tb.addEventListener("pointerdown", (e) => {
       if (isMobile() || e.button !== 0) return;
       if (e.target.closest(".win-controls")) return;
       if (win.classList.contains("maximized")) return;
@@ -143,30 +168,21 @@
       focusWindow(win);
       win.classList.add("dragging");
 
-      const startX = e.clientX;
-      const startY = e.clientY;
-      const origX = parseFloat(win.dataset.tx || "0");
-      const origY = parseFloat(win.dataset.ty || "0");
-      const startRect = win.getBoundingClientRect();
-
-      const minDy = -startRect.top + 4;
-      const maxDy = (window.innerHeight - 78) - startRect.top;
-
-      let curX = origX;
-      let curY = origY;
+      const rect = win.getBoundingClientRect();
+      const offsetX = e.clientX - rect.left;
+      const offsetY = e.clientY - rect.top;
 
       function onMove(ev) {
-        const dx = ev.clientX - startX;
-        const dy = Math.max(minDy, Math.min(maxDy, ev.clientY - startY));
-        curX = origX + dx;
-        curY = origY + dy;
-        win.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+        const maxLeft = window.innerWidth - 90;
+        const maxTop = window.innerHeight - 74;
+        const nextLeft = Math.max(-rect.width + 120, Math.min(maxLeft, ev.clientX - offsetX));
+        const nextTop = Math.max(4, Math.min(maxTop, ev.clientY - offsetY));
+        win.style.left = `${nextLeft}px`;
+        win.style.top = `${nextTop}px`;
       }
 
       function onUp() {
         win.classList.remove("dragging");
-        win.dataset.tx = String(curX);
-        win.dataset.ty = String(curY);
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("pointerup", onUp);
       }
@@ -176,37 +192,306 @@
     });
   });
 
-  // Start menu & shortcut actions
+  // Open window buttons (Desktop icons & sidebar)
+  document.querySelectorAll("[data-open]").forEach((el) => {
+    el.addEventListener("click", () => {
+      openWindow(document.getElementById(el.dataset.open));
+    });
+  });
+
+  // === APP 1: System Properties Tabs ===
+  const tabs = document.querySelectorAll(".xp-tab");
+  const panels = document.querySelectorAll(".tab-panel");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      panels.forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      document.getElementById(tab.dataset.tab).classList.add("active");
+    });
+  });
+
+  // === APP 2: C:\Projects Explorer ===
+  const PROJECTS = {
+    scarlett: {
+      path: "C:\\Users\\Jade\\Projects\\scarlett-layer",
+      title: "Scarlett Layer",
+      stack: "C++  •  Rust  •  Direct3D 12  •  Windows",
+      url: "https://github.com/jadeowaowa/scarlett-layer",
+      body: [
+        "Xbox Scarlett to Windows Direct3D 12 compatibility layer focused on translating console graphics API calls and lifting RDNA2 shaders onto desktop GPUs.",
+        "Built custom D3D12 device and command-queue shims alongside an RDNA2 shader translation pipeline."
+      ]
+    },
+    magi: {
+      path: "C:\\Users\\Jade\\Projects\\sc-magi-01",
+      title: "S.C. MAGI-01 (In Development)",
+      stack: "Rust  •  Local LLM (Qwen3.5)  •  Ed25519  •  SHA-256",
+      url: "",
+      body: [
+        "Local-first advisory quorum engine built in Rust that gates sensitive system commands before execution.",
+        "Three cores (Melchior, Balthasar, Casper) combine deterministic policy rules with local Qwen3.5 inference, Ed25519 cryptographic voting, a SHA-256 hash-chained audit ledger, and a human enactment gate."
+      ]
+    },
+    readme: {
+      path: "C:\\Users\\Jade\\Projects\\README.txt",
+      title: "README.txt",
+      stack: "Falls Church, VA  •  Open-source bounties & systems roles",
+      url: "https://github.com/jadeowaowa",
+      body: [
+        "I build low-level Windows tooling, graphics translation layers, and Rust utilities. Also studying Paralegal Studies at Northern Virginia Community College.",
+        "Try typing 'help' inside cmd.exe or click 'Run Quorum' in the MAGI-01 window to test the live widgets."
+      ]
+    }
+  };
+
+  const explorerAddr = document.getElementById("explorer-addr");
+  const explorerGo = document.getElementById("explorer-go");
+  const explorerPreview = document.getElementById("explorer-preview");
+  const explorerStatus = document.getElementById("explorer-status");
+
+  function selectProject(key) {
+    const p = PROJECTS[key] || PROJECTS.scarlett;
+    document.querySelectorAll(".file-row").forEach((r) => {
+      r.classList.toggle("selected", r.dataset.selectProj === key);
+    });
+    explorerAddr.textContent = p.path;
+    if (p.url) {
+      explorerGo.href = p.url;
+      explorerGo.classList.remove("disabled");
+    } else {
+      explorerGo.removeAttribute("href");
+      explorerGo.classList.add("disabled");
+    }
+
+    const linkBtn = p.url
+      ? `<a class="glass-btn primary" href="${p.url}" target="_blank" rel="noopener">Open on GitHub ↗</a>`
+      : `<button class="glass-btn primary" type="button" id="preview-open-magi">Open Live MAGI-01 Widget</button>`;
+
+    explorerPreview.innerHTML = `
+      <h3>${p.title}</h3>
+      <div class="preview-stack">${p.stack}</div>
+      ${p.body.map((t) => `<p>${t}</p>`).join("")}
+      <div class="preview-actions">${linkBtn}</div>
+    `;
+
+    const magiTrigger = document.getElementById("preview-open-magi");
+    if (magiTrigger) {
+      magiTrigger.addEventListener("click", () => openWindow(document.getElementById("win-magi")));
+    }
+    explorerStatus.textContent = `Selected: ${p.title}`;
+  }
+
+  document.querySelectorAll("[data-select-proj]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectProject(btn.dataset.selectProj);
+      openWindow(document.getElementById("win-explorer"));
+    });
+  });
+
+  // === APP 3: Working cmd.exe ===
+  const cmdScreen = document.getElementById("cmd-screen");
+  const cmdOutput = document.getElementById("cmd-output");
+  const cmdForm = document.getElementById("cmd-form");
+  const cmdInput = document.getElementById("cmd-input");
+  const history = [];
+  let histIdx = -1;
+
+  function printCmd(text, cls = "") {
+    const div = document.createElement("div");
+    div.className = `cmd-line ${cls}`.trim();
+    div.textContent = text;
+    cmdOutput.appendChild(div);
+    cmdScreen.scrollTop = cmdScreen.scrollHeight;
+  }
+
+  function bootCmd() {
+    cmdOutput.innerHTML = "";
+    printCmd("JadeOS [Version 5.1.2600 // Royale Glass]", "dim");
+    printCmd("Type 'help' for available commands.\n", "dim");
+    printCmd("C:\\Users\\Jade> whoami", "hi");
+    printCmd("jade arnett — systems dev (rust, c++, python, d3d12) & paralegal student @ nova");
+    printCmd("location: falls church, va | github.com/jadeowaowa\n", "dim");
+  }
+
+  function runCmd(raw) {
+    const trimmed = raw.trim();
+    printCmd(`C:\\Users\\Jade> ${trimmed}`, "hi");
+    if (!trimmed) return;
+
+    history.unshift(trimmed);
+    histIdx = -1;
+    const cmd = trimmed.toLowerCase();
+
+    if (cmd === "help") {
+      printCmd("Commands: whoami, dir, scarlett, magi, exp, edu, contact, quorum, reset, cls");
+    } else if (cmd === "whoami") {
+      printCmd("Jade Arnett — Rust / C++ / Python / Direct3D 12 developer.");
+      printCmd("Paralegal Studies @ Northern Virginia Community College (Falls Church, VA).");
+    } else if (cmd === "dir" || cmd === "ls") {
+      printCmd(" <DIR>  scarlett-layer    github.com/jadeowaowa/scarlett-layer");
+      printCmd(" <DIR>  sc-magi-01        local rust quorum engine (in progress)");
+      printCmd(" <FILE> README.txt");
+    } else if (cmd === "scarlett") {
+      selectProject("scarlett");
+      openWindow(document.getElementById("win-explorer"));
+      printCmd("Opened scarlett-layer in C:\\Projects.", "ok");
+    } else if (cmd === "magi") {
+      selectProject("magi");
+      openWindow(document.getElementById("win-magi"));
+      printCmd("Focused S.C. MAGI-01 monitor.", "ok");
+    } else if (cmd === "exp") {
+      printCmd("2025–Now  Computer Sales Expert @ BDS Connected Solutions (Qualcomm)");
+      printCmd("2026      Receptionist @ Woofgang Bakery");
+      printCmd("2024–2025 Head Cashier / Cashier @ Lowe's Companies, Inc.");
+      printCmd("2022–2023 Teen Court Advocate @ Fayette County District Courts");
+    } else if (cmd === "edu") {
+      printCmd("Northern Virginia Community College — A.A.S. Legal Assistant / Paralegal (2026–2028)");
+      printCmd("Certs: Windows 11 Essentials (2026), Gaming Essentials, M365 Essentials");
+    } else if (cmd === "contact") {
+      printCmd("Email:    jademichellearnett@gmail.com");
+      printCmd("GitHub:   https://github.com/jadeowaowa");
+      printCmd("LinkedIn: https://www.linkedin.com/in/jadearnett");
+    } else if (cmd === "quorum") {
+      openWindow(document.getElementById("win-magi"));
+      triggerQuorum();
+      printCmd("Dispatched test proposal to S.C. MAGI-01.", "ok");
+    } else if (cmd === "reset") {
+      resetDesktop();
+      printCmd("Window layout reset.", "ok");
+    } else if (cmd === "cls" || cmd === "clear") {
+      cmdOutput.innerHTML = "";
+    } else {
+      printCmd(`'${trimmed}' is not recognized. Type 'help' for a list of commands.`, "err");
+    }
+  }
+
+  cmdScreen.addEventListener("click", () => cmdInput.focus());
+  cmdForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = cmdInput.value;
+    cmdInput.value = "";
+    runCmd(val);
+  });
+
+  cmdInput.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp" && history.length) {
+      e.preventDefault();
+      histIdx = Math.min(history.length - 1, histIdx + 1);
+      cmdInput.value = history[histIdx];
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      histIdx = Math.max(-1, histIdx - 1);
+      cmdInput.value = histIdx === -1 ? "" : history[histIdx];
+    }
+  });
+
+  // === APP 4: S.C. MAGI-01 Live Quorum Simulation ===
+  let blockNum = 42;
+  let quorumBusy = false;
+  const magiRunBtn = document.getElementById("magi-run");
+  const magiSelect = document.getElementById("magi-select");
+  const magiLog = document.getElementById("magi-log");
+  const magiSeq = document.getElementById("magi-seq");
+  const nodeEls = [
+    document.getElementById("node-melchior"),
+    document.getElementById("node-balthasar"),
+    document.getElementById("node-casper")
+  ];
+
+  function fakeHex(len) {
+    const chars = "0123456789abcdef";
+    let out = "";
+    for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * 16)];
+    return out;
+  }
+
+  function triggerQuorum() {
+    if (quorumBusy) return;
+    quorumBusy = true;
+    magiRunBtn.disabled = true;
+
+    const mode = magiSelect.value;
+    const danger = mode === "danger";
+    const cmdText = magiSelect.options[magiSelect.selectedIndex].text;
+
+    magiLog.textContent = `Evaluating "${cmdText}" across 3 nodes...`;
+    nodeEls.forEach((n) => {
+      n.className = "magi-node voting";
+      n.querySelector(".node-vote").textContent = "VOTING...";
+    });
+
+    const delays = [220, 480, 740];
+    nodeEls.forEach((n, idx) => {
+      setTimeout(() => {
+        n.className = `magi-node ${danger ? "reject" : "approve"}`;
+        n.querySelector(".node-vote").textContent = danger ? "DENY" : "APPROVE";
+      }, delays[idx]);
+    });
+
+    setTimeout(() => {
+      blockNum += 1;
+      magiSeq.textContent = `BLOCK #${String(blockNum).padStart(4, "0")}`;
+      const sig = fakeHex(12);
+      if (danger) {
+        magiLog.textContent = `CONSENSUS 0/3 — BLOCKED BY POLICY GATE. sha256:${sig}...`;
+      } else {
+        magiLog.textContent = `CONSENSUS 3/3 — SIGNED (ed25519:${sig}...). Ready for human gate.`;
+      }
+      quorumBusy = false;
+      magiRunBtn.disabled = false;
+    }, 820);
+  }
+
+  magiRunBtn.addEventListener("click", triggerQuorum);
+
+  // Start menu & tray wiring
   startBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    toggleStartMenu();
+    const open = startMenu.hidden;
+    startMenu.hidden = !open;
+    startBtn.setAttribute("aria-expanded", String(open));
   });
 
   document.addEventListener("click", (e) => {
     if (!startMenu.hidden && !startMenu.contains(e.target) && e.target !== startBtn) {
-      closeStartMenu();
+      closeStart();
     }
   });
 
-  document.getElementById("start-reset-btn").addEventListener("click", resetDesktop);
-  document.getElementById("desk-reset-btn").addEventListener("click", resetDesktop);
-  document.getElementById("start-min-all-btn").addEventListener("click", () => {
+  document.getElementById("btn-reset").addEventListener("click", resetDesktop);
+  document.getElementById("tray-reset").addEventListener("click", resetDesktop);
+  document.getElementById("btn-min-all").addEventListener("click", () => {
     windows.forEach((w) => {
       w.classList.remove("maximized", "active");
       w.classList.add("minimized");
     });
     renderTaskbar();
-    closeStartMenu();
+    closeStart();
   });
 
-  // Live tray clock
   function updateClock() {
-    const now = new Date();
-    clockEl.textContent = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    clockEl.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   }
   updateClock();
   setInterval(updateClock, 15000);
 
-  renderStartWindows();
-  renderTaskbar();
+  // Init
+  selectProject("scarlett");
+  bootCmd();
+  renderStartApps();
+  layoutDesktop();
+  focusWindow(document.getElementById("win-explorer"));
+
+  window.addEventListener("resize", () => {
+    if (!isMobile()) {
+      windows.forEach((w) => {
+        if (!w.style.left) layoutDesktop();
+      });
+    }
+  });
 })();
