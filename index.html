@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jade Arnett — Desktop</title>
-  <link rel="stylesheet" href="style.css?v=7" />
+  <title>Jade Arnett — Systems Developer</title>
+  <meta name="description" content="Systems developer (Rust, C++, Python, Direct3D 12) and Paralegal Studies student in Northern Virginia. Builder of Scarlett Layer and S.C. MAGI-01." />
+  <meta name="theme-color" content="#0a3488" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jadeowaowa.github.io/" />
+  <meta property="og:title" content="Jade Arnett — Systems Developer" />
+  <meta property="og:description" content="Interactive Y2K Royale Noir desktop portfolio — Scarlett Layer (D3D12), S.C. MAGI-01 (Rust quorum engine), and working terminal." />
+  <!-- Uncomment once you save a 1200x630 screenshot of your desktop as preview.png in this repo -->
+  <!-- <meta property="og:image" content="https://jadeowaowa.github.io/preview.png" /> -->
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234ea3ff'/%3E%3Cstop offset='0.55' stop-color='%231552bd'/%3E%3Cstop offset='1' stop-color='%23051945'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='url(%23g)' stroke='%239fd4ff' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Consolas,monospace' font-size='26' font-weight='bold' fill='%23ffffff'%3EJA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <canvas class="rain-canvas" id="rain-canvas" aria-hidden="true"></canvas>
@@ -66,7 +76,7 @@
   <main class="stage" id="stage">
 
     <!-- WINDOW 1: System Properties -->
-    <section class="window" id="win-sys" data-title="System Properties" data-short="System Info">
+    <section class="window" id="win-sys" data-title="System Properties" data-short="System Info" data-min-w="410" data-min-h="310">
       <div class="titlebar">
         <div class="title-left">
           <span class="tb-dot"></span>
@@ -183,10 +193,11 @@
           </div>
         </div>
       </div>
+      <div class="resize-grip" aria-hidden="true"></div>
     </section>
 
     <!-- WINDOW 2: C:\Projects Explorer -->
-    <section class="window active" id="win-explorer" data-title="C:\Users\Jade\Projects" data-short="C:\Projects">
+    <section class="window active" id="win-explorer" data-title="C:\Users\Jade\Projects" data-short="C:\Projects" data-min-w="520" data-min-h="360">
       <div class="titlebar">
         <div class="title-left">
           <span class="tb-dot"></span>
@@ -252,10 +263,11 @@
           <span>My Computer</span>
         </div>
       </div>
+      <div class="resize-grip" aria-hidden="true"></div>
     </section>
 
     <!-- WINDOW 3: cmd.exe -->
-    <section class="window" id="win-cmd" data-title="C:\WINDOWS\system32\cmd.exe" data-short="cmd.exe">
+    <section class="window" id="win-cmd" data-title="C:\WINDOWS\system32\cmd.exe" data-short="cmd.exe" data-min-w="390" data-min-h="210">
       <div class="titlebar">
         <div class="title-left">
           <span class="tb-dot"></span>
@@ -277,10 +289,11 @@
           </form>
         </div>
       </div>
+      <div class="resize-grip" aria-hidden="true"></div>
     </section>
 
     <!-- WINDOW 4: S.C. MAGI-01 Quorum Monitor -->
-    <section class="window" id="win-magi" data-title="S.C. MAGI-01 // Quorum Monitor" data-short="MAGI-01">
+    <section class="window" id="win-magi" data-title="S.C. MAGI-01 // Quorum Monitor" data-short="MAGI-01" data-min-w="355" data-min-h="235">
       <div class="titlebar">
         <div class="title-left">
           <span class="tb-dot amber"></span>
@@ -332,9 +345,22 @@
           </div>
         </div>
       </div>
+      <div class="resize-grip" aria-hidden="true"></div>
     </section>
 
   </main>
+
+  <!-- Right-Click Desktop Context Menu -->
+  <div class="ctx-menu" id="ctx-menu" role="menu" hidden>
+    <button class="ctx-item" type="button" role="menuitem" data-ctx="cmd">Open cmd.exe</button>
+    <button class="ctx-item" type="button" role="menuitem" data-ctx="projects">Open C:\Projects</button>
+    <hr class="ctx-hr" />
+    <button class="ctx-item" type="button" role="menuitem" data-ctx="rain-theme" id="ctx-rain-theme">Rain: Switch to Green</button>
+    <button class="ctx-item" type="button" role="menuitem" data-ctx="rain-pause" id="ctx-rain-pause">Pause Digital Rain</button>
+    <button class="ctx-item" type="button" role="menuitem" data-ctx="sound" id="ctx-sound">SFX: Enable Sound</button>
+    <hr class="ctx-hr" />
+    <button class="ctx-item" type="button" role="menuitem" data-ctx="reset">Reset Desktop</button>
+  </div>
 
   <!-- Start Menu -->
   <div class="start-menu" id="start-menu" hidden>
@@ -359,7 +385,7 @@
         <hr class="start-hr" />
         <button class="start-link" type="button" id="btn-reset">Reset Desktop</button>
         <button class="start-link" type="button" id="btn-min-all">Show Desktop</button>
-        <button class="start-link" type="button" id="btn-rain-toggle">Rain: Green / Blue</button>
+        <button class="start-link" type="button" id="btn-rain-toggle">Rain: Blue / Green</button>
       </div>
     </div>
   </div>
@@ -376,12 +402,13 @@
     <div class="task-tabs" id="task-tabs"></div>
 
     <div class="tray">
+      <button class="tray-btn" type="button" id="tray-sound" title="Toggle interface sound effects" aria-pressed="false">SFX: Off</button>
       <button class="tray-btn" type="button" id="tray-reset" title="Reset window layout">Reset</button>
       <span class="tray-clock" id="tray-clock">--:--</span>
     </div>
   </footer>
 
-  <script src="rain.js?v=7"></script>
-  <script src="script.js?v=7"></script>
+  <script src="rain.js?v=8"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

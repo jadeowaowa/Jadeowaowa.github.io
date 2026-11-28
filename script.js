@@ -4,15 +4,63 @@
   const startBtn = document.getElementById("start-btn");
   const startMenu = document.getElementById("start-menu");
   const startApps = document.getElementById("start-apps");
+  const ctxMenu = document.getElementById("ctx-menu");
   const clockEl = document.getElementById("tray-clock");
+  const soundBtn = document.getElementById("tray-sound");
 
   let topZ = 30;
+
+  // === Opt-In Web Audio Synth (Muted by Default) ===
+  let soundOn = false;
+  let audioCtx = null;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playTone(freq, dur = 0.05, type = "sine", vol = 0.04, delay = 0) {
+    if (!soundOn) return;
+    const ac = ensureAudio();
+    if (!ac) return;
+    const now = ac.currentTime + delay;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(vol, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+  }
+
+  const sfx = {
+    click()   { playTone(680, 0.04, "triangle", 0.032); },
+    min()     { playTone(360, 0.06, "sine", 0.03); },
+    open()    { playTone(520, 0.045, "sine", 0.03); playTone(740, 0.05, "sine", 0.028, 0.035); },
+    approve() { playTone(523.25, 0.08, "triangle", 0.04, 0); playTone(659.25, 0.08, "triangle", 0.04, 0.07); playTone(783.99, 0.12, "triangle", 0.04, 0.14); },
+    deny()    { playTone(185, 0.09, "sawtooth", 0.03, 0); playTone(145, 0.14, "sawtooth", 0.03, 0.1); }
+  };
+
+  function setSound(next) {
+    soundOn = Boolean(next);
+    soundBtn.setAttribute("aria-pressed", String(soundOn));
+    soundBtn.textContent = soundOn ? "SFX: On" : "SFX: Off";
+    if (soundOn) sfx.open();
+  }
 
   function isMobile() {
     return window.innerWidth <= 960;
   }
 
-  // Tight, balanced widescreen desktop composition
+  // === Tight, Balanced Widescreen Desktop Layout ===
   function layoutDesktop() {
     if (isMobile()) return;
     const W = window.innerWidth;
@@ -35,6 +83,11 @@
     exp.style.width = `${expW}px`;
     cmd.style.width = `${cmdW}px`;
     magi.style.width = `${magiW}px`;
+
+    sys.style.height = "";
+    exp.style.height = "";
+    cmd.style.height = "";
+    magi.style.height = "";
 
     const topGap = 24;
     const clusterW = sysW + expW + topGap;
@@ -70,6 +123,7 @@
     win.style.top = `${Math.max(8, Math.round(y))}px`;
   }
 
+  // === Window Manager ===
   function focusWindow(win) {
     windows.forEach((w) => w.classList.remove("active"));
     if (win && !win.classList.contains("minimized") && !win.classList.contains("closed")) {
@@ -89,33 +143,39 @@
 
   function openWindow(win) {
     if (!win) return;
+    const wasHidden = win.classList.contains("minimized") || win.classList.contains("closed");
     win.classList.remove("minimized", "closed");
     focusWindow(win);
+    if (wasHidden) sfx.open();
   }
 
   function minimizeWindow(win) {
     win.classList.remove("maximized", "active");
     win.classList.add("minimized");
+    sfx.min();
     focusTopVisible();
   }
 
   function closeWindow(win) {
     win.classList.remove("maximized", "active");
     win.classList.add("closed");
+    sfx.min();
     focusTopVisible();
   }
 
   function toggleMaximize(win) {
     win.classList.remove("minimized", "closed");
     win.classList.toggle("maximized");
+    sfx.click();
     focusWindow(win);
   }
 
   function resetDesktop() {
-    windows.forEach((w) => w.classList.remove("minimized", "closed", "maximized"));
+    windows.forEach((w) => w.classList.remove("minimized", "closed", "maximized", "resized"));
     layoutDesktop();
     focusWindow(document.getElementById("win-explorer"));
-    closeStart();
+    closeMenus();
+    sfx.open();
   }
 
   function renderTaskbar() {
@@ -131,7 +191,7 @@
       btn.addEventListener("click", () => {
         if (win.classList.contains("minimized")) openWindow(win);
         else if (win.classList.contains("active")) minimizeWindow(win);
-        else focusWindow(win);
+        else { focusWindow(win); sfx.click(); }
       });
       taskTabs.appendChild(btn);
     });
@@ -146,17 +206,19 @@
       btn.textContent = win.dataset.short || win.dataset.title;
       btn.addEventListener("click", () => {
         openWindow(win);
-        closeStart();
+        closeMenus();
       });
       startApps.appendChild(btn);
     });
   }
 
-  function closeStart() {
+  function closeMenus() {
     startMenu.hidden = true;
     startBtn.setAttribute("aria-expanded", "false");
+    ctxMenu.hidden = true;
   }
 
+  // Dragging, Resizing, and Controls
   windows.forEach((win) => {
     win.addEventListener("pointerdown", () => {
       if (!win.classList.contains("active")) focusWindow(win);
@@ -183,6 +245,7 @@
       if (e.target.closest(".win-controls")) return;
       if (win.classList.contains("maximized")) return;
 
+      closeMenus();
       focusWindow(win);
       win.classList.add("dragging");
 
@@ -208,6 +271,41 @@
       window.addEventListener("pointermove", onMove);
       window.addEventListener("pointerup", onUp);
     });
+
+    const grip = win.querySelector(".resize-grip");
+    if (grip) {
+      grip.addEventListener("pointerdown", (e) => {
+        if (isMobile() || e.button !== 0 || win.classList.contains("maximized")) return;
+        e.stopPropagation();
+        closeMenus();
+        focusWindow(win);
+        win.classList.add("resizing", "resized");
+
+        const rect = win.getBoundingClientRect();
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const minW = parseInt(win.dataset.minW || "360", 10);
+        const minH = parseInt(win.dataset.minH || "220", 10);
+
+        function onMove(ev) {
+          const maxW = window.innerWidth - rect.left - 8;
+          const maxH = window.innerHeight - 40 - rect.top - 8;
+          const nextW = Math.max(minW, Math.min(maxW, rect.width + (ev.clientX - startX)));
+          const nextH = Math.max(minH, Math.min(maxH, rect.height + (ev.clientY - startY)));
+          win.style.width = `${Math.round(nextW)}px`;
+          win.style.height = `${Math.round(nextH)}px`;
+        }
+
+        function onUp() {
+          win.classList.remove("resizing");
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+        }
+
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+      });
+    }
   });
 
   document.querySelectorAll("[data-open]").forEach((el) => {
@@ -216,7 +314,57 @@
     });
   });
 
-  // System Properties Tabs
+  // === Right-Click Desktop Context Menu ===
+  document.addEventListener("contextmenu", (e) => {
+    if (isMobile()) return;
+    if (e.target.closest(".window, .taskbar, .start-menu, .ctx-menu, .desk-icon")) return;
+    e.preventDefault();
+    closeMenus();
+
+    if (window.DigitalRain) {
+      const st = window.DigitalRain.status();
+      document.getElementById("ctx-rain-theme").textContent =
+        st.theme === "blue" ? "Rain: Switch to Green" : "Rain: Switch to Blue";
+      document.getElementById("ctx-rain-pause").textContent =
+        st.running ? "Pause Digital Rain" : "Resume Digital Rain";
+    }
+    document.getElementById("ctx-sound").textContent =
+      soundOn ? "SFX: Mute Sound" : "SFX: Enable Sound";
+
+    ctxMenu.hidden = false;
+    const mw = ctxMenu.offsetWidth || 200;
+    const mh = ctxMenu.offsetHeight || 210;
+    const x = Math.min(e.clientX, window.innerWidth - mw - 8);
+    const y = Math.min(e.clientY, window.innerHeight - 40 - mh - 8);
+    ctxMenu.style.left = `${Math.max(8, x)}px`;
+    ctxMenu.style.top = `${Math.max(8, y)}px`;
+  });
+
+  ctxMenu.addEventListener("click", (e) => {
+    const item = e.target.closest("[data-ctx]");
+    if (!item) return;
+    const action = item.dataset.ctx;
+    if (action === "cmd") {
+      openWindow(document.getElementById("win-cmd"));
+      document.getElementById("cmd-input").focus();
+    } else if (action === "projects") {
+      openWindow(document.getElementById("win-explorer"));
+    } else if (action === "rain-theme" && window.DigitalRain) {
+      const cur = window.DigitalRain.status().theme;
+      window.DigitalRain.setTheme(cur === "blue" ? "green" : "blue");
+      sfx.click();
+    } else if (action === "rain-pause" && window.DigitalRain) {
+      window.DigitalRain.toggle();
+      sfx.click();
+    } else if (action === "sound") {
+      setSound(!soundOn);
+    } else if (action === "reset") {
+      resetDesktop();
+    }
+    closeMenus();
+  });
+
+  // === APP 1: System Properties Tabs ===
   const tabs = document.querySelectorAll(".xp-tab");
   const panels = document.querySelectorAll(".tab-panel");
   tabs.forEach((tab) => {
@@ -229,10 +377,11 @@
       tab.classList.add("active");
       tab.setAttribute("aria-selected", "true");
       document.getElementById(tab.dataset.tab).classList.add("active");
+      sfx.click();
     });
   });
 
-  // C:\Projects Explorer
+  // === APP 2: C:\Projects Explorer ===
   const PROJECTS = {
     scarlett: {
       path: "C:\\Users\\Jade\\Projects\\scarlett-layer",
@@ -261,7 +410,7 @@
       url: "https://github.com/jadeowaowa",
       body: [
         "I build low-level Windows tooling, graphics translation layers, and Rust utilities. Also studying Paralegal Studies at Northern Virginia Community College.",
-        "Try typing 'help' or 'rain blue' inside cmd.exe, or click 'Run Quorum' in the MAGI-01 window."
+        "Tip: Right-click the rain background for desktop options, drag any window corner to resize, or hit Tab inside cmd.exe for command autocomplete."
       ]
     }
   };
@@ -271,7 +420,7 @@
   const explorerPreview = document.getElementById("explorer-preview");
   const explorerStatus = document.getElementById("explorer-status");
 
-  function selectProject(key) {
+  function selectProject(key, playSound = false) {
     const p = PROJECTS[key] || PROJECTS.scarlett;
     document.querySelectorAll(".file-row").forEach((r) => {
       r.classList.toggle("selected", r.dataset.selectProj === key);
@@ -301,20 +450,27 @@
       magiTrigger.addEventListener("click", () => openWindow(document.getElementById("win-magi")));
     }
     explorerStatus.textContent = `Selected: ${p.title}`;
+    if (playSound) sfx.click();
   }
 
   document.querySelectorAll("[data-select-proj]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      selectProject(btn.dataset.selectProj);
+      selectProject(btn.dataset.selectProj, true);
       openWindow(document.getElementById("win-explorer"));
     });
   });
 
-  // Working cmd.exe
+  // === APP 3: Working cmd.exe + Tab Autocomplete ===
   const cmdScreen = document.getElementById("cmd-screen");
   const cmdOutput = document.getElementById("cmd-output");
   const cmdForm = document.getElementById("cmd-form");
   const cmdInput = document.getElementById("cmd-input");
+  const CMD_LIST = [
+    "help", "whoami", "dir", "ls", "scarlett", "magi",
+    "exp", "edu", "contact", "quorum",
+    "rain blue", "rain green", "rain pause",
+    "sound on", "sound off", "reset", "cls", "clear"
+  ];
   const history = [];
   let histIdx = -1;
 
@@ -329,10 +485,19 @@
   function bootCmd() {
     cmdOutput.innerHTML = "";
     printCmd("JadeOS [Version 5.1.2600 // Royale Glass]", "dim");
-    printCmd("Type 'help' for available commands.\n", "dim");
+    printCmd("Type 'help' (Tab autocompletes).\n", "dim");
     printCmd("C:\\Users\\Jade> whoami", "hi");
-    printCmd("jade arnett — systems dev (rust, c++, python, d3d12) & paralegal student @ nova");
-    printCmd("location: falls church, va | github.com/jadeowaowa\n", "dim");
+    printCmd("jade arnett — systems dev (rust, c++, python, d3d12)");
+    printCmd("paralegal @ nova | falls church, va | github.com/jadeowaowa\n", "dim");
+  }
+
+  function commonPrefix(list) {
+    if (!list.length) return "";
+    let prefix = list[0];
+    for (let i = 1; i < list.length; i++) {
+      while (!list[i].startsWith(prefix)) prefix = prefix.slice(0, -1);
+    }
+    return prefix;
   }
 
   function runCmd(raw) {
@@ -345,7 +510,8 @@
     const cmd = trimmed.toLowerCase();
 
     if (cmd === "help") {
-      printCmd("Commands: whoami, dir, scarlett, magi, exp, edu, contact, quorum, rain [green|blue|pause], reset, cls");
+      printCmd("Commands: whoami, dir, scarlett, magi, exp, edu, contact, quorum,");
+      printCmd("          rain [blue|green|pause], sound [on|off], reset, cls");
     } else if (cmd === "whoami") {
       printCmd("Jade Arnett — Rust / C++ / Python / Direct3D 12 developer.");
       printCmd("Paralegal Studies @ Northern Virginia Community College (Falls Church, VA).");
@@ -388,8 +554,14 @@
         const on = window.DigitalRain.toggle();
         printCmd(`Digital rain ${on ? "resumed" : "paused"}.`, "ok");
       } else {
-        printCmd("Usage: rain green | rain blue | rain pause", "dim");
+        printCmd("Usage: rain blue | rain green | rain pause", "dim");
       }
+    } else if (cmd.startsWith("sound")) {
+      const arg = cmd.split(/\s+/)[1] || "";
+      if (arg === "on") setSound(true);
+      else if (arg === "off") setSound(false);
+      else setSound(!soundOn);
+      printCmd(`Interface SFX ${soundOn ? "enabled" : "muted"}.`, "ok");
     } else if (cmd === "reset") {
       resetDesktop();
       printCmd("Window layout reset.", "ok");
@@ -409,7 +581,20 @@
   });
 
   cmdInput.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowUp" && history.length) {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const val = cmdInput.value.toLowerCase().trimStart();
+      if (!val) return;
+      const matches = CMD_LIST.filter((c) => c.startsWith(val));
+      if (matches.length === 1) {
+        cmdInput.value = matches[0];
+        sfx.click();
+      } else if (matches.length > 1) {
+        const cp = commonPrefix(matches);
+        if (cp.length > val.length) cmdInput.value = cp;
+        else printCmd(matches.join("   "), "dim");
+      }
+    } else if (e.key === "ArrowUp" && history.length) {
       e.preventDefault();
       histIdx = Math.min(history.length - 1, histIdx + 1);
       cmdInput.value = history[histIdx];
@@ -420,7 +605,7 @@
     }
   });
 
-  // S.C. MAGI-01 Live Quorum Simulation
+  // === APP 4: S.C. MAGI-01 Live Quorum Simulation ===
   let blockNum = 42;
   let quorumBusy = false;
   const magiRunBtn = document.getElementById("magi-run");
@@ -460,6 +645,7 @@
       setTimeout(() => {
         n.className = `magi-node ${danger ? "reject" : "approve"}`;
         n.querySelector(".node-vote").textContent = danger ? "DENY" : "APPROVE";
+        sfx.click();
       }, delays[idx]);
     });
 
@@ -469,8 +655,10 @@
       const sig = fakeHex(12);
       if (danger) {
         magiLog.textContent = `CONSENSUS 0/3 — BLOCKED BY POLICY GATE. sha256:${sig}...`;
+        sfx.deny();
       } else {
         magiLog.textContent = `CONSENSUS 3/3 — SIGNED (ed25519:${sig}...). Ready for human gate.`;
+        sfx.approve();
       }
       quorumBusy = false;
       magiRunBtn.disabled = false;
@@ -479,29 +667,41 @@
 
   magiRunBtn.addEventListener("click", triggerQuorum);
 
-  // Start menu & tray
+  // Start menu, tray & global shortcuts
   startBtn.addEventListener("click", (e) => {
     e.stopPropagation();
+    ctxMenu.hidden = true;
     const open = startMenu.hidden;
     startMenu.hidden = !open;
     startBtn.setAttribute("aria-expanded", String(open));
+    sfx.click();
   });
 
   document.addEventListener("click", (e) => {
     if (!startMenu.hidden && !startMenu.contains(e.target) && e.target !== startBtn) {
-      closeStart();
+      startMenu.hidden = true;
+      startBtn.setAttribute("aria-expanded", "false");
     }
+    if (!ctxMenu.hidden && !ctxMenu.contains(e.target)) {
+      ctxMenu.hidden = true;
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenus();
   });
 
   const rainToggleBtn = document.getElementById("btn-rain-toggle");
   if (rainToggleBtn && window.DigitalRain) {
     rainToggleBtn.addEventListener("click", () => {
       const cur = window.DigitalRain.status().theme;
-      window.DigitalRain.setTheme(cur === "green" ? "blue" : "green");
-      closeStart();
+      window.DigitalRain.setTheme(cur === "blue" ? "green" : "blue");
+      sfx.click();
+      closeMenus();
     });
   }
 
+  soundBtn.addEventListener("click", () => setSound(!soundOn));
   document.getElementById("btn-reset").addEventListener("click", resetDesktop);
   document.getElementById("tray-reset").addEventListener("click", resetDesktop);
   document.getElementById("btn-min-all").addEventListener("click", () => {
@@ -509,8 +709,9 @@
       w.classList.remove("maximized", "active");
       w.classList.add("minimized");
     });
+    sfx.min();
     renderTaskbar();
-    closeStart();
+    closeMenus();
   });
 
   function updateClock() {

@@ -3,24 +3,24 @@
   if (!canvas) return;
   const ctx = canvas.getContext("2d", { alpha: false });
 
-  const KATAKANA = "ï½±ï½²ï½³ï½´ï½µï½¶ï½·ï½¸ï½¹ï½ºï½»ï½¼ï½½ï½¾ï½¿ï¾€ï¾ï¾‚ï¾ƒï¾„ï¾…ï¾†ï¾‡ï¾ˆï¾‰ï¾Šï¾‹ï¾Œï¾ï¾Žï¾ï¾ï¾‘ï¾’ï¾“ï¾”ï¾•ï¾–ï¾—ï¾˜ï¾™ï¾šï¾›ï¾œï¾";
-  const SYMBOLS  = "0123456789:=*+-<>|Â¦";
-  const KANJI    = "é›»è„³ç¶²é›¶å£±å¼å‚é–€æ ¸éµå½±å¤¢é¡å®™æ©Ÿæ§‹è¨¼å‰µå¾‹è¨˜éŒ²é­‚å…‰é—‡é¾æ˜Ÿ";
+  const KATAKANA = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ";
+  const SYMBOLS  = "0123456789:=*+-<>|¦";
+  const KANJI    = "電脳網零壱弐参門核鍵影夢鏡宙機構証創律記録魂光闇龍星";
 
   const THEMES = {
-    green: {
-      bg: "#02090c",
-      head: "#ebfff5",
-      glow: "rgba(64, 255, 145, 0.9)",
-      rgb: [32, 238, 112],
-      farRgb: [14, 130, 72]
-    },
     blue: {
       bg: "#020814",
       head: "#edf8ff",
       glow: "rgba(90, 200, 255, 0.9)",
       rgb: [56, 178, 255],
       farRgb: [22, 92, 185]
+    },
+    green: {
+      bg: "#02090c",
+      head: "#ebfff5",
+      glow: "rgba(64, 255, 145, 0.9)",
+      rgb: [32, 238, 112],
+      farRgb: [14, 130, 72]
     }
   };
 
@@ -108,7 +108,7 @@
   }
 
   function drawFrame(advance = true) {
-    const pal = THEMES[theme] || THEMES.green;
+    const pal = THEMES[theme] || THEMES.blue;
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, width, height);
     ctx.textAlign = "center";

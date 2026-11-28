@@ -116,6 +116,8 @@ html, body {
 /* Royale Noir / Longhorn Dark-Blue Cyber-Glass Window */
 .window {
   position: absolute;
+  display: flex;
+  flex-direction: column;
   pointer-events: auto;
   border-radius: 8px 8px 5px 5px;
   border: 1px solid rgba(112, 174, 245, 0.42);
@@ -138,7 +140,8 @@ html, body {
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-.window.dragging { transition: none !important; user-select: none; }
+.window.dragging,
+.window.resizing { transition: none !important; user-select: none; }
 
 .window.minimized,
 .window.closed {
@@ -153,18 +156,29 @@ html, body {
   width: calc(100vw - 16px) !important;
   height: calc(100dvh - var(--taskbar-h) - 16px) !important;
   z-index: 850 !important;
-  display: flex;
-  flex-direction: column;
 }
 
-.window.maximized .window-frame { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-.window.maximized .explorer-shell,
-.window.maximized .cmd-screen,
-.window.maximized .dialog-body { flex: 1; min-height: 0; }
+/* Bottom-Right Resize Grip */
+.resize-grip {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  z-index: 20;
+  background:
+    linear-gradient(135deg, transparent 52%, rgba(164, 215, 255, 0.55) 52%, rgba(164, 215, 255, 0.55) 60%, transparent 60%),
+    linear-gradient(135deg, transparent 70%, rgba(164, 215, 255, 0.75) 70%, rgba(164, 215, 255, 0.75) 78%, transparent 78%);
+  opacity: 0.75;
+}
+.resize-grip:hover { opacity: 1; }
+.window.maximized .resize-grip { display: none; }
 
 /* Glossy XP / Longhorn Dark-Blue Titlebar */
 .titlebar {
   height: 32px;
+  flex-shrink: 0;
   padding: 0 7px 0 11px;
   display: flex;
   align-items: center;
@@ -260,6 +274,10 @@ html, body {
 
 /* Inner Glass Bezel */
 .window-frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   margin: 0 6px 6px 6px;
   border: 1px solid rgba(116, 178, 255, 0.28);
   border-top: none;
@@ -306,11 +324,18 @@ html, body {
 /* === APP 1: System Properties === */
 #win-sys { width: 520px; }
 
-.dialog-body { padding: 12px 14px 14px; }
+.dialog-body {
+  padding: 12px 14px 14px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
 
 .xp-tabs {
   display: flex;
   gap: 3px;
+  flex-shrink: 0;
   border-bottom: 1px solid rgba(116, 178, 255, 0.32);
   margin-bottom: 13px;
 }
@@ -336,7 +361,13 @@ html, body {
 }
 
 .tab-panel { display: none; }
-.tab-panel.active { display: block; }
+.tab-panel.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
 
 .sys-header {
   display: flex;
@@ -383,6 +414,8 @@ html, body {
 
 .action-row { display: flex; flex-wrap: wrap; gap: 7px; }
 .scroll-pane { max-height: 270px; overflow-y: auto; padding-right: 6px; }
+.window.resized .scroll-pane,
+.window.maximized .scroll-pane { max-height: none; flex: 1; }
 
 .exp-item {
   padding-bottom: 10px;
@@ -416,6 +449,7 @@ html, body {
 .menubar {
   display: flex;
   gap: 14px;
+  flex-shrink: 0;
   padding: 4px 11px;
   font-size: 12px;
   color: var(--muted);
@@ -427,6 +461,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
   padding: 6px 9px;
   background: rgba(14, 34, 74, 0.92);
   border-bottom: 1px solid rgba(116, 178, 255, 0.25);
@@ -460,7 +495,13 @@ html, body {
 }
 .addr-go.disabled { opacity: 0.4; pointer-events: none; }
 
-.explorer-shell { display: grid; grid-template-columns: 168px 1fr; min-height: 310px; }
+.explorer-shell {
+  flex: 1;
+  min-height: 310px;
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  overflow: hidden;
+}
 
 .explorer-side {
   padding: 9px;
@@ -469,6 +510,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 9px;
+  overflow-y: auto;
 }
 
 .side-card {
@@ -501,9 +543,10 @@ html, body {
 }
 .side-link:hover { background: rgba(74, 146, 255, 0.24); color: #ffffff; }
 
-.explorer-main { display: flex; flex-direction: column; }
+.explorer-main { display: flex; flex-direction: column; min-height: 0; }
 
 .file-list {
+  flex-shrink: 0;
   border-bottom: 1px solid rgba(116, 178, 255, 0.22);
   padding: 7px;
   display: flex;
@@ -553,13 +596,14 @@ html, body {
 .file-state.live { color: var(--green); border-color: rgba(56, 229, 132, 0.48); }
 .file-state.wip  { color: var(--amber); border-color: rgba(255, 181, 71, 0.48); }
 
-.preview-pane { padding: 13px 15px; flex: 1; background: rgba(5, 12, 28, 0.7); }
+.preview-pane { padding: 13px 15px; flex: 1; min-height: 0; overflow-y: auto; background: rgba(5, 12, 28, 0.7); }
 .preview-pane h3 { margin: 0 0 4px; font-size: 15.5px; color: #ffffff; }
 .preview-stack { font-family: Consolas, monospace; font-size: 12px; color: var(--ice); margin-bottom: 9px; }
 .preview-pane p { margin: 0 0 8px; font-size: 13px; color: #dceaff; }
 .preview-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
 
 .statusbar {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   padding: 4px 11px;
@@ -570,10 +614,11 @@ html, body {
 }
 
 /* === APP 3: cmd.exe === */
-#win-cmd { width: 580px; }
+#win-cmd { width: 580px; height: 295px; }
 
 .cmd-screen {
-  height: 255px;
+  flex: 1;
+  min-height: 0;
   padding: 11px 13px;
   background: rgba(3, 8, 18, 0.94);
   font-family: Consolas, "Lucida Console", monospace;
@@ -607,6 +652,9 @@ html, body {
 #win-magi { width: 455px; }
 
 .magi-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   padding: 12px 14px 14px;
   background: rgba(6, 13, 28, 0.92);
   font-family: Consolas, "Lucida Console", monospace;
@@ -660,6 +708,7 @@ html, body {
 }
 
 .magi-log {
+  flex: 1;
   padding: 8px 10px;
   border-radius: 4px;
   background: rgba(3, 8, 18, 0.92);
@@ -667,6 +716,40 @@ html, body {
   font-size: 12px;
   color: #bfd8fa;
   min-height: 46px;
+}
+
+/* === Desktop Context Menu === */
+.ctx-menu {
+  position: fixed;
+  z-index: 980;
+  min-width: 195px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid rgba(145, 206, 255, 0.68);
+  background: rgba(8, 22, 54, 0.94);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px rgba(0, 4, 18, 0.8);
+}
+
+.ctx-item {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: #ebf3ff;
+  font-family: Tahoma, sans-serif;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.ctx-item:hover { background: rgba(42, 114, 232, 0.78); color: #ffffff; }
+
+.ctx-hr {
+  border: none;
+  border-top: 1px solid rgba(116, 178, 255, 0.24);
+  margin: 4px 2px;
 }
 
 /* === Bottom Dark-Blue Glass XP Taskbar === */
@@ -761,8 +844,8 @@ html, body {
 .tray {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 0 11px;
+  gap: 7px;
+  padding: 0 10px;
   border-left: 1px solid rgba(130, 194, 255, 0.32);
   background: linear-gradient(to bottom, rgba(32, 128, 224, 0.58), rgba(10, 62, 148, 0.84));
   font-family: Consolas, Tahoma, sans-serif;
@@ -777,10 +860,16 @@ html, body {
   border: 1px solid rgba(175, 222, 255, 0.48);
   background: rgba(6, 24, 68, 0.55);
   color: #d8ecff;
+  font-family: Consolas, Tahoma, sans-serif;
   font-size: 11.5px;
   cursor: pointer;
 }
 .tray-btn:hover { background: rgba(46, 120, 235, 0.7); }
+.tray-btn[aria-pressed="true"] {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(8, 48, 34, 0.7);
+}
 
 /* Start Menu */
 .start-menu {
@@ -876,11 +965,14 @@ html, body {
     left: auto !important;
     top: auto !important;
     width: 100% !important;
+    height: auto !important;
   }
 
   .window.minimized,
-  .window.closed { display: none; }
+  .window.closed { display: none !important; }
 
+  #win-cmd .cmd-screen { height: 240px; }
+  .resize-grip { display: none; }
   .titlebar { cursor: default; }
   .explorer-shell { grid-template-columns: 1fr; }
   .explorer-side { display: none; }
