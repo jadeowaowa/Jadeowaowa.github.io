@@ -3,48 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SYS.NODE // JADE ARNETT</title>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <title>JADE.ARNETT // XP.DESKTOP</title>
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
-  <div class="desktop">
-    <!-- Top OS Bar -->
-    <header class="taskbar">
-      <div class="taskbar-left">
-        <span class="orb"></span>
-        <span class="node-title">SYS.NODE: JADEOWAOWA.GITHUB.IO</span>
-      </div>
-      <div class="taskbar-right">
-        <span>LOC: FALLS CHURCH, VA</span>
-        <span class="sep">//</span>
-        <span class="status">STATUS: ONLINE <span class="led"></span></span>
-      </div>
-    </header>
+  <div class="desktop" id="desktop">
+    <!-- Desktop Quick-Launch Icons -->
+    <nav class="desktop-icons" aria-label="Quick links">
+      <a class="desk-icon" href="https://github.com/jadeowaowa" target="_blank" rel="noopener">
+        <span class="ico-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        </span>
+        <span>GitHub</span>
+      </a>
+      <a class="desk-icon" href="https://github.com/jadeowaowa/scarlett-layer" target="_blank" rel="noopener">
+        <span class="ico-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 9l3 3-3 3M13 15h3"/></svg>
+        </span>
+        <span>Scarlett</span>
+      </a>
+      <a class="desk-icon" href="https://www.linkedin.com/in/jadearnett" target="_blank" rel="noopener">
+        <span class="ico-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V22h-4V8zm7.5 0h3.8v1.9h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V22h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V22h-4V8z"/></svg>
+        </span>
+        <span>LinkedIn</span>
+      </a>
+      <a class="desk-icon" href="mailto:jademichellearnett@gmail.com">
+        <span class="ico-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </span>
+        <span>Email</span>
+      </a>
+      <button class="desk-icon" type="button" id="desk-reset-btn">
+        <span class="ico-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </span>
+        <span>Reset UI</span>
+      </button>
+    </nav>
 
     <!-- Full-Width Hero Window -->
-    <section class="window hero-window">
+    <section class="window active" id="win-home" data-title="Home — Jade Arnett" data-icon="✦">
       <div class="titlebar">
         <div class="titlebar-text">
           <span class="win-icon">✦</span> HOME &mdash; C:\USERS\JADE_ARNETT
         </div>
-        <div class="win-controls" aria-hidden="true">
-          <span class="ctrl">_</span>
-          <span class="ctrl">□</span>
-          <span class="ctrl close">×</span>
+        <div class="win-controls">
+          <button class="ctrl" type="button" data-action="minimize" title="Minimize" aria-label="Minimize Home">_</button>
+          <button class="ctrl" type="button" data-action="maximize" title="Maximize" aria-label="Maximize Home">□</button>
+          <button class="ctrl close" type="button" data-action="close" title="Close" aria-label="Close Home">×</button>
         </div>
       </div>
       <div class="window-body hero-body">
-        <h1>JADE ARNETT <span class="slash">//</span> SYSTEMS DEVELOPER &amp; PARALEGAL STUDIES STUDENT</h1>
-        <div class="chip-row">
-          <span class="chip">[ RUST ]</span>
-          <span class="chip">[ C++ ]</span>
-          <span class="chip">[ PYTHON ]</span>
-          <span class="chip">[ DIRECT3D 12 ]</span>
-          <span class="chip">[ SYSTEMS ]</span>
+        <div class="hero-top">
+          <div>
+            <h1>JADE ARNETT <span class="slash">//</span> SYSTEMS DEVELOPER &amp; PARALEGAL STUDIES STUDENT</h1>
+            <div class="chip-row">
+              <span class="chip">[ RUST ]</span>
+              <span class="chip">[ C++ ]</span>
+              <span class="chip">[ PYTHON ]</span>
+              <span class="chip">[ DIRECT3D 12 ]</span>
+              <span class="chip">[ SYSTEMS ]</span>
+            </div>
+          </div>
+          <div class="status-pill">
+            <span class="led"></span> OPEN FOR BOUNTIES &amp; ROLES
+          </div>
         </div>
         <p class="bio">
           Building low-level tooling, graphics translation layers, and local-first distributed consensus engines.
-          Northern Virginia Community College.
+          Northern Virginia Community College &middot; Falls Church, VA.
         </p>
         <nav class="btn-row">
           <a class="xp-btn primary" href="https://github.com/jadeowaowa" target="_blank" rel="noopener">GITHUB: @jadeowaowa</a>
@@ -60,15 +88,15 @@
     <div class="grid">
       <!-- Left Column: Projects -->
       <div class="col">
-        <article class="window">
+        <article class="window" id="win-scarlett" data-title="Scarlett Layer" data-icon="◆">
           <div class="titlebar">
             <div class="titlebar-text">
               <span class="win-icon">◆</span> PROJECT_01 // SCARLETT LAYER [ACTIVE]
             </div>
-            <div class="win-controls" aria-hidden="true">
-              <span class="ctrl">_</span>
-              <span class="ctrl">□</span>
-              <span class="ctrl close">×</span>
+            <div class="win-controls">
+              <button class="ctrl" type="button" data-action="minimize" title="Minimize" aria-label="Minimize Scarlett Layer">_</button>
+              <button class="ctrl" type="button" data-action="maximize" title="Maximize" aria-label="Maximize Scarlett Layer">□</button>
+              <button class="ctrl close" type="button" data-action="close" title="Close" aria-label="Close Scarlett Layer">×</button>
             </div>
           </div>
           <div class="window-body">
@@ -82,15 +110,15 @@
           </div>
         </article>
 
-        <article class="window">
+        <article class="window" id="win-magi" data-title="S.C. MAGI-01" data-icon="◆">
           <div class="titlebar">
             <div class="titlebar-text">
               <span class="win-icon">◆</span> PROJECT_02 // S.C. MAGI-01 [IN DEVELOPMENT]
             </div>
-            <div class="win-controls" aria-hidden="true">
-              <span class="ctrl">_</span>
-              <span class="ctrl">□</span>
-              <span class="ctrl close">×</span>
+            <div class="win-controls">
+              <button class="ctrl" type="button" data-action="minimize" title="Minimize" aria-label="Minimize MAGI-01">_</button>
+              <button class="ctrl" type="button" data-action="maximize" title="Maximize" aria-label="Maximize MAGI-01">□</button>
+              <button class="ctrl close" type="button" data-action="close" title="Close" aria-label="Close MAGI-01">×</button>
             </div>
           </div>
           <div class="window-body">
@@ -104,15 +132,15 @@
 
       <!-- Right Column: Experience & Education -->
       <div class="col">
-        <section class="window">
+        <section class="window" id="win-exp" data-title="Experience" data-icon="▸">
           <div class="titlebar">
             <div class="titlebar-text">
               <span class="win-icon">▸</span> EXPERIENCE // TIMELINE
             </div>
-            <div class="win-controls" aria-hidden="true">
-              <span class="ctrl">_</span>
-              <span class="ctrl">□</span>
-              <span class="ctrl close">×</span>
+            <div class="win-controls">
+              <button class="ctrl" type="button" data-action="minimize" title="Minimize" aria-label="Minimize Experience">_</button>
+              <button class="ctrl" type="button" data-action="maximize" title="Maximize" aria-label="Maximize Experience">□</button>
+              <button class="ctrl close" type="button" data-action="close" title="Close" aria-label="Close Experience">×</button>
             </div>
           </div>
           <div class="window-body timeline">
@@ -154,15 +182,15 @@
           </div>
         </section>
 
-        <section class="window">
+        <section class="window" id="win-edu" data-title="Education &amp; Certs" data-icon="★">
           <div class="titlebar">
             <div class="titlebar-text">
               <span class="win-icon">★</span> EDUCATION &amp; CERTS
             </div>
-            <div class="win-controls" aria-hidden="true">
-              <span class="ctrl">_</span>
-              <span class="ctrl">□</span>
-              <span class="ctrl close">×</span>
+            <div class="win-controls">
+              <button class="ctrl" type="button" data-action="minimize" title="Minimize" aria-label="Minimize Education">_</button>
+              <button class="ctrl" type="button" data-action="maximize" title="Maximize" aria-label="Maximize Education">□</button>
+              <button class="ctrl close" type="button" data-action="close" title="Close" aria-label="Close Education">×</button>
             </div>
           </div>
           <div class="window-body">
@@ -177,11 +205,57 @@
         </section>
       </div>
     </div>
-
-    <footer class="footer-bar">
-      <span>&copy; 2026 JADE ARNETT</span>
-      <span>Y2K.SYS // STATIC BUILD // ZERO TRACKERS</span>
-    </footer>
   </div>
+
+  <!-- XP Start Menu Popup -->
+  <div class="start-menu" id="start-menu" hidden>
+    <div class="start-header">
+      <div class="avatar">JA</div>
+      <div>
+        <div class="start-name">Jade Arnett</div>
+        <div class="start-sub">jadeowaowa.github.io</div>
+      </div>
+    </div>
+    <div class="start-body">
+      <div class="start-col-left">
+        <div class="start-label">Windows</div>
+        <div id="start-window-list"></div>
+      </div>
+      <div class="start-col-right">
+        <div class="start-label">Places</div>
+        <a class="start-item" href="https://github.com/jadeowaowa" target="_blank" rel="noopener">GitHub Profile &#8599;</a>
+        <a class="start-item" href="https://github.com/jadeowaowa/scarlett-layer" target="_blank" rel="noopener">Scarlett Layer &#8599;</a>
+        <a class="start-item" href="https://www.linkedin.com/in/jadearnett" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+        <a class="start-item" href="mailto:jademichellearnett@gmail.com">Send Email &#8599;</a>
+        <hr class="start-divider" />
+        <button class="start-item" type="button" id="start-reset-btn">Reset Window Layout</button>
+        <button class="start-item" type="button" id="start-min-all-btn">Minimize All</button>
+      </div>
+    </div>
+    <div class="start-footer">
+      <span>Falls Church, VA</span>
+      <span>Y2K.SYS // 2026</span>
+    </div>
+  </div>
+
+  <!-- Bottom Windows XP Taskbar -->
+  <footer class="xp-taskbar" role="navigation" aria-label="Window taskbar">
+    <button class="start-btn" id="start-btn" type="button" aria-expanded="false" aria-controls="start-menu">
+      <span class="win-logo" aria-hidden="true">
+        <span class="p1"></span><span class="p2"></span><span class="p3"></span><span class="p4"></span>
+      </span>
+      start
+    </button>
+
+    <div class="task-list" id="task-list"></div>
+
+    <div class="tray">
+      <span class="led" title="Online"></span>
+      <span class="tray-loc">NOVA</span>
+      <span class="tray-clock" id="tray-clock">--:--</span>
+    </div>
+  </footer>
+
+  <script src="script.js?v=3"></script>
 </body>
 </html>
