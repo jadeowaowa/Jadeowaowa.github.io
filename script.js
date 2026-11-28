@@ -328,7 +328,7 @@
     const cmd = trimmed.toLowerCase();
 
     if (cmd === "help") {
-      printCmd("Commands: whoami, dir, scarlett, magi, exp, edu, contact, quorum, reset, cls");
+      printCmd("Commands: whoami, dir, scarlett, magi, exp, edu, contact, quorum, rain [green|blue|pause], reset, cls");
     } else if (cmd === "whoami") {
       printCmd("Jade Arnett — Rust / C++ / Python / Direct3D 12 developer.");
       printCmd("Paralegal Studies @ Northern Virginia Community College (Falls Church, VA).");
@@ -360,6 +360,19 @@
       openWindow(document.getElementById("win-magi"));
       triggerQuorum();
       printCmd("Dispatched test proposal to S.C. MAGI-01.", "ok");
+    } else if (cmd.startsWith("rain")) {
+      const arg = cmd.split(/\s+/)[1] || "";
+      if (!window.DigitalRain) {
+        printCmd("Rain module unavailable.", "err");
+      } else if (arg === "green" || arg === "blue") {
+        window.DigitalRain.setTheme(arg);
+        printCmd(`Digital rain theme set to ${arg}.`, "ok");
+      } else if (arg === "pause" || arg === "toggle" || arg === "play") {
+        const on = window.DigitalRain.toggle();
+        printCmd(`Digital rain ${on ? "resumed" : "paused"}.`, "ok");
+      } else {
+        printCmd("Usage: rain green | rain blue | rain pause", "dim");
+      }
     } else if (cmd === "reset") {
       resetDesktop();
       printCmd("Window layout reset.", "ok");
@@ -462,6 +475,15 @@
       closeStart();
     }
   });
+
+  const rainToggleBtn = document.getElementById("btn-rain-toggle");
+  if (rainToggleBtn && window.DigitalRain) {
+    rainToggleBtn.addEventListener("click", () => {
+      const cur = window.DigitalRain.status().theme;
+      window.DigitalRain.setTheme(cur === "green" ? "blue" : "green");
+      closeStart();
+    });
+  }
 
   document.getElementById("btn-reset").addEventListener("click", resetDesktop);
   document.getElementById("tray-reset").addEventListener("click", resetDesktop);
