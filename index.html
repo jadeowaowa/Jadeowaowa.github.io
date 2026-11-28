@@ -17,33 +17,32 @@
         <a href="mailto:jademichellearnett@gmail.com">Email</a>
       </nav>
     </header>
-
     <section>
       <h2>Technical Projects</h2>
 
       <article class="card">
         <div class="card-header">
-          <h3>Project One (Replace Me)</h3>
-          <a href="https://github.com/jadeowaowa" target="_blank" rel="noopener">Source &rarr;</a>
+          <h3>Scarlett Layer</h3>
+          <span class="meta">Systems &amp; Graphics</span>
         </div>
-        <p class="stack">Rust &middot; C++ &middot; Windows</p>
+        <p class="stack">C++ &middot; Rust &middot; Direct3D 12 &middot; Windows</p>
         <ul>
-          <li><strong>Problem:</strong> One sentence on what this solves.</li>
-          <li><strong>Hardest part:</strong> The specific technical hurdle you fixed.</li>
-          <li><strong>Result:</strong> Current working state or benchmark.</li>
+          <li><strong>Problem:</strong> Translating Xbox Scarlett Direct3D 12 API calls and RDNA2 shaders to execute natively on Windows PC hardware.</li>
+          <li><strong>Hardest part:</strong> Implementing custom D3D12 device/command queue shims and an RDNA2 shader lifting and translation pipeline.</li>
+          <li><strong>Result:</strong> Functional compatibility layer capable of booting modern console binaries on Windows desktop GPUs.</li>
         </ul>
       </article>
 
       <article class="card">
         <div class="card-header">
-          <h3>Project Two (Replace Me)</h3>
-          <a href="https://github.com/jadeowaowa" target="_blank" rel="noopener">Source &rarr;</a>
+          <h3>S.C. MAGI-01 (In Progress)</h3>
+          <span class="meta">Active Development</span>
         </div>
-        <p class="stack">Python &middot; Tooling</p>
+        <p class="stack">Rust &middot; Local LLM (Qwen3.5) &middot; Ed25519 &middot; SHA-256</p>
         <ul>
-          <li><strong>Problem:</strong> One sentence on what this solves.</li>
-          <li><strong>Hardest part:</strong> Key design or performance decision.</li>
-          <li><strong>Result:</strong> What works today.</li>
+          <li><strong>Problem:</strong> Designing a secure, local-first advisory quorum engine to evaluate and gate system commands before execution.</li>
+          <li><strong>Hardest part:</strong> Coordinating a three-node architecture (Melchior, Balthasar, Casper) combining deterministic rules with local agentic LLM inference, Ed25519 cryptographic voting, and a SHA-256 hash-chained audit ledger.</li>
+          <li><strong>Result:</strong> Core quorum logic, human-in-the-loop enactment gate, and custom retro interface currently in active development.</li>
         </ul>
       </article>
     </section>
