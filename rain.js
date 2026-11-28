@@ -3,9 +3,9 @@
   if (!canvas) return;
   const ctx = canvas.getContext("2d", { alpha: false });
 
-  const KATAKANA = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ";
-  const SYMBOLS  = "0123456789:=*+-<>|¦";
-  const KANJI    = "電脳網零壱弐参門核鍵影夢鏡宙機構証創律記録魂光闇龍星";
+  const KATAKANA = "ï½±ï½²ï½³ï½´ï½µï½¶ï½·ï½¸ï½¹ï½ºï½»ï½¼ï½½ï½¾ï½¿ï¾€ï¾ï¾‚ï¾ƒï¾„ï¾…ï¾†ï¾‡ï¾ˆï¾‰ï¾Šï¾‹ï¾Œï¾ï¾Žï¾ï¾ï¾‘ï¾’ï¾“ï¾”ï¾•ï¾–ï¾—ï¾˜ï¾™ï¾šï¾›ï¾œï¾";
+  const SYMBOLS  = "0123456789:=*+-<>|Â¦";
+  const KANJI    = "é›»è„³ç¶²é›¶å£±å¼å‚é–€æ ¸éµå½±å¤¢é¡å®™æ©Ÿæ§‹è¨¼å‰µå¾‹è¨˜éŒ²é­‚å…‰é—‡é¾æ˜Ÿ";
 
   const THEMES = {
     green: {
@@ -24,7 +24,7 @@
     }
   };
 
-  let theme = "green";
+  let theme = "blue";
   let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let streams = [];
   let width = 0;
