@@ -977,3 +977,37 @@ html, body {
   .explorer-shell { grid-template-columns: 1fr; }
   .explorer-side { display: none; }
 }
+/* Mobile & Small-Viewport Safety Guardrails */
+.window-body, .addr-input, .preview-pane, .magi-log {
+  overflow-wrap: anywhere;
+}
+
+.start-menu {
+  max-height: calc(100dvh - var(--taskbar-h) - 12px);
+  overflow-y: auto;
+}
+
+@media (max-width: 960px) {
+  html, body {
+    overflow-x: clip;
+    overflow-y: auto;
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .icon-rail {
+    position: relative;
+    top: 0;
+    left: 0;
+    bottom: auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-content: stretch;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 10px 10px 2px;
+  }
+
+  .icon-rail::-webkit-scrollbar { display: none; }
+  .desk-icon { flex: 0 0 74px; width: 74px; }
+}
