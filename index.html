@@ -3,101 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jade Arnett — Portfolio</title>
+  <title>SYS.NODE // JADE ARNETT</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="container">
-    <header>
-      <h1>Jade Arnett</h1>
-      <p class="tagline">Software Developer &amp; Paralegal Studies Student &middot; Northern Virginia</p>
-      <nav class="links">
-        <a href="https://github.com/jadeowaowa" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/jadearnett" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:jademichellearnett@gmail.com">Email</a>
-      </nav>
+  <div class="desktop">
+    <!-- Top OS Bar -->
+    <header class="taskbar">
+      <div class="taskbar-left">
+        <span class="orb"></span>
+        <span class="node-title">SYS.NODE: JADEOWAOWA.GITHUB.IO</span>
+      </div>
+      <div class="taskbar-right">
+        <span>LOC: FALLS CHURCH, VA</span>
+        <span class="sep">//</span>
+        <span class="status">STATUS: ONLINE <span class="led"></span></span>
+      </div>
     </header>
-    <section>
-      <h2>Technical Projects</h2>
 
-      <article class="card">
-        <div class="card-header">
-          <h3>Scarlett Layer</h3>
-          <span class="meta">Systems &amp; Graphics</span>
+    <!-- Full-Width Hero Window -->
+    <section class="window hero-window">
+      <div class="titlebar">
+        <div class="titlebar-text">
+          <span class="win-icon">✦</span> HOME &mdash; C:\USERS\JADE_ARNETT
         </div>
-        <p class="stack">C++ &middot; Rust &middot; Direct3D 12 &middot; Windows</p>
-        <ul>
-          <li><strong>Problem:</strong> Translating Xbox Scarlett Direct3D 12 API calls and RDNA2 shaders to execute natively on Windows PC hardware.</li>
-          <li><strong>Hardest part:</strong> Implementing custom D3D12 device/command queue shims and an RDNA2 shader lifting and translation pipeline.</li>
-          <li><strong>Result:</strong> Functional compatibility layer capable of booting modern console binaries on Windows desktop GPUs.</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <div class="card-header">
-          <h3>S.C. MAGI-01 (In Progress)</h3>
-          <span class="meta">Active Development</span>
+        <div class="win-controls" aria-hidden="true">
+          <span class="ctrl">_</span>
+          <span class="ctrl">□</span>
+          <span class="ctrl close">×</span>
         </div>
-        <p class="stack">Rust &middot; Local LLM (Qwen3.5) &middot; Ed25519 &middot; SHA-256</p>
-        <ul>
-          <li><strong>Problem:</strong> Designing a secure, local-first advisory quorum engine to evaluate and gate system commands before execution.</li>
-          <li><strong>Hardest part:</strong> Coordinating a three-node architecture (Melchior, Balthasar, Casper) combining deterministic rules with local agentic LLM inference, Ed25519 cryptographic voting, and a SHA-256 hash-chained audit ledger.</li>
-          <li><strong>Result:</strong> Core quorum logic, human-in-the-loop enactment gate, and custom retro interface currently in active development.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section>
-      <h2>Experience</h2>
-
-      <article class="card">
-        <div class="card-header">
-          <h3>Computer Sales Expert &mdash; BDS Connected Solutions (Qualcomm)</h3>
-          <span class="meta">Oct 2025 &ndash; Present</span>
+      </div>
+      <div class="window-body hero-body">
+        <h1>JADE ARNETT <span class="slash">//</span> SYSTEMS DEVELOPER &amp; PARALEGAL STUDIES STUDENT</h1>
+        <div class="chip-row">
+          <span class="chip">[ RUST ]</span>
+          <span class="chip">[ C++ ]</span>
+          <span class="chip">[ PYTHON ]</span>
+          <span class="chip">[ DIRECT3D 12 ]</span>
+          <span class="chip">[ SYSTEMS ]</span>
         </div>
-        <p class="stack">Vienna, VA &middot; Snapdragon Devices</p>
-        <p>Advocate for Qualcomm Snapdragon-powered hardware, drive record holiday sales, and translate technical specs for customers.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-header">
-          <h3>Receptionist &mdash; Woofgang Bakery</h3>
-          <span class="meta">Apr 2026 &ndash; Sep 2026</span>
-        </div>
-        <p class="stack">Falls Church, VA</p>
-        <p>Managed daily scheduling, client intake, and multi-channel communication via email and VoIP.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-header">
-          <h3>Head Cashier &amp; Cashier &mdash; Lowe's Companies, Inc.</h3>
-          <span class="meta">May 2024 &ndash; Nov 2025</span>
-        </div>
-        <p class="stack">Richmond &amp; Lexington, KY</p>
-        <p>Managed shift break schedules, resolved escalated customer issues, and operated multi-line VoIP and POS systems.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-header">
-          <h3>Teen Court Advocate &mdash; Fayette County District Courts</h3>
-          <span class="meta">Aug 2022 &ndash; Apr 2023</span>
-        </div>
-        <p class="stack">Youth Diversion Program</p>
-        <p>Prepared case documents and presented arguments on behalf of at-risk youth in diversion proceedings.</p>
-      </article>
-    </section>
-
-    <section>
-      <h2>Education &amp; Certifications</h2>
-      <div class="card">
-        <p><strong>Northern Virginia Community College</strong> &mdash; A.A.S. Legal Assistant / Paralegal (2026&ndash;2028)</p>
-        <p class="stack">Certifications: Windows 11 Essentials (2026) &middot; Gaming Essentials (2025&ndash;2026) &middot; M365 Essentials (2025&ndash;2026)</p>
+        <p class="bio">
+          Building low-level tooling, graphics translation layers, and local-first distributed consensus engines.
+          Northern Virginia Community College.
+        </p>
+        <nav class="btn-row">
+          <a class="xp-btn primary" href="https://github.com/jadeowaowa" target="_blank" rel="noopener">GITHUB: @jadeowaowa</a>
+          <a class="xp-btn" href="https://www.linkedin.com/in/jadearnett" target="_blank" rel="noopener">LINKEDIN: /in/jadearnett</a>
+          <a class="xp-btn" href="mailto:jademichellearnett@gmail.com">EMAIL: jademichellearnett@gmail.com</a>
+          <!-- Uncomment once you add a redacted resume.pdf (no home address or phone number) -->
+          <!-- <a class="xp-btn" href="resume.pdf" target="_blank" rel="noopener">RESUME (PDF)</a> -->
+        </nav>
       </div>
     </section>
 
-    <footer>
-      <p>&copy; 2026 Jade Arnett</p>
+    <!-- Two-Column Desktop Grid -->
+    <div class="grid">
+      <!-- Left Column: Projects -->
+      <div class="col">
+        <article class="window">
+          <div class="titlebar">
+            <div class="titlebar-text">
+              <span class="win-icon">◆</span> PROJECT_01 // SCARLETT LAYER [ACTIVE]
+            </div>
+            <div class="win-controls" aria-hidden="true">
+              <span class="ctrl">_</span>
+              <span class="ctrl">□</span>
+              <span class="ctrl close">×</span>
+            </div>
+          </div>
+          <div class="window-body">
+            <div class="stack-bar">C++ &bull; Rust &bull; Direct3D 12 &bull; Windows</div>
+            <p><strong>OBJECTIVE:</strong> Translating Xbox Scarlett Direct3D 12 API calls and RDNA2 shaders to execute natively on Windows PC hardware.</p>
+            <p><strong>TECHNICAL CHALLENGE:</strong> Implementing custom D3D12 device/command queue shims and an RDNA2 shader lifting and translation pipeline.</p>
+            <p><strong>STATUS:</strong> Functional compatibility layer capable of booting modern console binaries on Windows desktop GPUs.</p>
+            <div class="card-footer">
+              <a class="xp-btn primary" href="https://github.com/jadeowaowa/scarlett-layer" target="_blank" rel="noopener">github.com/jadeowaowa/scarlett-layer &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="window">
+          <div class="titlebar">
+            <div class="titlebar-text">
+              <span class="win-icon">◆</span> PROJECT_02 // S.C. MAGI-01 [IN DEVELOPMENT]
+            </div>
+            <div class="win-controls" aria-hidden="true">
+              <span class="ctrl">_</span>
+              <span class="ctrl">□</span>
+              <span class="ctrl close">×</span>
+            </div>
+          </div>
+          <div class="window-body">
+            <div class="stack-bar">Rust &bull; Local LLM (Qwen3.5) &bull; Ed25519 &bull; SHA-256</div>
+            <p><strong>OBJECTIVE:</strong> Local-first advisory quorum engine to evaluate and gate system commands before execution.</p>
+            <p><strong>ARCHITECTURE:</strong> Three-node consensus (Melchior, Balthasar, Casper) combining deterministic rules with local agentic LLM inference, Ed25519 cryptographic voting, and a SHA-256 hash-chained audit ledger.</p>
+            <p><strong>STATUS:</strong> Core quorum logic, human-in-the-loop enactment gate, and retro terminal interface in active local development.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Right Column: Experience & Education -->
+      <div class="col">
+        <section class="window">
+          <div class="titlebar">
+            <div class="titlebar-text">
+              <span class="win-icon">▸</span> EXPERIENCE // TIMELINE
+            </div>
+            <div class="win-controls" aria-hidden="true">
+              <span class="ctrl">_</span>
+              <span class="ctrl">□</span>
+              <span class="ctrl close">×</span>
+            </div>
+          </div>
+          <div class="window-body timeline">
+            <div class="job">
+              <div class="job-head">
+                <strong>BDS Connected Solutions (Qualcomm)</strong>
+                <span class="date">Oct 2025 &ndash; Present</span>
+              </div>
+              <div class="role">Computer Sales Expert &middot; Vienna, VA</div>
+              <p>Advocate for Snapdragon-powered hardware, drive record holiday sales, and translate technical specs for customers.</p>
+            </div>
+
+            <div class="job">
+              <div class="job-head">
+                <strong>Woofgang Bakery</strong>
+                <span class="date">Apr 2026 &ndash; Sep 2026</span>
+              </div>
+              <div class="role">Receptionist &middot; Falls Church, VA</div>
+              <p>Managed daily scheduling, client intake, and multi-channel communication via email and VoIP.</p>
+            </div>
+
+            <div class="job">
+              <div class="job-head">
+                <strong>Lowe's Companies, Inc.</strong>
+                <span class="date">May 2024 &ndash; Nov 2025</span>
+              </div>
+              <div class="role">Head Cashier &amp; Cashier &middot; Richmond &amp; Lexington, KY</div>
+              <p>Managed shift break schedules, resolved escalated customer issues, and operated multi-line VoIP and POS systems.</p>
+            </div>
+
+            <div class="job">
+              <div class="job-head">
+                <strong>Fayette County District Courts</strong>
+                <span class="date">Aug 2022 &ndash; Apr 2023</span>
+              </div>
+              <div class="role">Teen Court Advocate &middot; Youth Diversion Program</div>
+              <p>Prepared legal documents and presented arguments on behalf of at-risk youth in diversion proceedings.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="window">
+          <div class="titlebar">
+            <div class="titlebar-text">
+              <span class="win-icon">★</span> EDUCATION &amp; CERTS
+            </div>
+            <div class="win-controls" aria-hidden="true">
+              <span class="ctrl">_</span>
+              <span class="ctrl">□</span>
+              <span class="ctrl close">×</span>
+            </div>
+          </div>
+          <div class="window-body">
+            <p class="edu-title"><strong>Northern Virginia Community College</strong></p>
+            <p class="role">A.A.S. Legal Assistant / Paralegal (2026 &ndash; 2028)</p>
+            <div class="chip-row" style="margin-top: 0.75rem;">
+              <span class="chip">Windows 11 Essentials (2026)</span>
+              <span class="chip">Gaming Essentials (2025&ndash;2026)</span>
+              <span class="chip">M365 Essentials (2025&ndash;2026)</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer-bar">
+      <span>&copy; 2026 JADE ARNETT</span>
+      <span>Y2K.SYS // STATIC BUILD // ZERO TRACKERS</span>
     </footer>
-  </main>
+  </div>
 </body>
 </html>
